@@ -14,6 +14,7 @@ import { Field, FieldContent, FieldError, FieldLabel } from '@/components/ui/fie
 import type { SignupPrefill } from '@/services/api/signup'
 import { useSignup } from '@/services/hook/use-signup'
 
+import { clearInviteRef, readInviteRef } from '../../invite-ref'
 import { ENG_GROUP_OPTIONS, GENDER_OPTIONS, PDPA_TEXT, USER_TYPE_OPTIONS } from '../constants'
 import { createRegisterSchema, formatPhone, toSignupBody, type RegisterFormValues } from '../schema'
 import { getSignupErrorAction } from '../signup-error'
@@ -24,6 +25,8 @@ export function RegisterForm({ prefill }: { prefill: SignupPrefill }) {
   const router = useRouter()
   const signup = useSignup()
   const [formError, setFormError] = useState<string | null>(null)
+  // Set when the user arrived from a friend's invite link (/web/register?ref=CODE).
+  const [invitedCode] = useState(readInviteRef)
 
   // Which sections the form shows depends on the account: Group for Engineering students,
   // user type for everyone who is not a student.
@@ -39,7 +42,7 @@ export function RegisterForm({ prefill }: { prefill: SignupPrefill }) {
       lastName: '',
       nickname: '',
       phone: '',
-      inviterCode: '',
+      inviterCode: invitedCode,
       pdpaConsent: false,
       // @chula.ac.th accounts are most likely staff, so start with that selected.
       userType: prefill.userType === 'chula_staff' ? 'chula_staff' : undefined,
@@ -51,6 +54,7 @@ export function RegisterForm({ prefill }: { prefill: SignupPrefill }) {
     setFormError(null)
     signup.mutate(toSignupBody(values, schemaOptions), {
       onSuccess: () => {
+        clearInviteRef()
         toast.success('ลงทะเบียนสำเร็จ!')
         router.replace('/')
       },
@@ -139,7 +143,7 @@ export function RegisterForm({ prefill }: { prefill: SignupPrefill }) {
           control={form.control}
           name="inviterCode"
           label="ถ้าเพื่อนชวนมา ใส่รหัสของเพื่อนเพื่อรับ Point ทั้งคู่"
-          description="ไม่มีก็เว้นว่างได้"
+          description={invitedCode ? 'กรอกให้แล้วจากลิงก์ที่เพื่อนส่งมา' : 'ไม่มีก็เว้นว่างได้'}
           maxLength={6}
           autoCapitalize="characters"
           autoComplete="off"

@@ -2,6 +2,7 @@ import * as z from 'zod'
 
 import type { SignupBody } from '@/services/api/signup'
 
+import { isInviteCode } from '../invite-ref'
 import { ENG_GROUPS } from './constants'
 
 const requiredText = (message: string) => z.string().trim().min(1, { error: message }).max(100)
@@ -52,7 +53,7 @@ export function createRegisterSchema({ needsEngGroup, canPickUserType }: SchemaO
       inviterCode: z
         .string()
         .trim()
-        .refine((v) => v === '' || /^[0-9A-Za-z]{6}$/.test(v), {
+        .refine((v) => v === '' || isInviteCode(v), {
           error: 'รหัสเชิญมี 6 ตัว (ตัวอักษรหรือตัวเลข)',
         })
         .optional(),
