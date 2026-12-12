@@ -1,9 +1,8 @@
 import * as z from 'zod'
 
-import type { SignupBody } from '@/services/api/signup'
-
 import { isInviteCode } from '../invite-ref'
 import { ENG_GROUPS } from './constants'
+import { SignupBody } from '@/types/auth'
 
 const requiredText = (message: string) => z.string().trim().min(1, { error: message }).max(100)
 

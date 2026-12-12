@@ -6,7 +6,7 @@ import { useEffect } from 'react'
 import { Alert, AlertDescription } from '@/components/ui/alert'
 import { Button } from '@/components/ui/button'
 import { Skeleton } from '@/components/ui/skeleton'
-import { useSignupPrefill } from '@/services/hook/use-signup'
+import { useSignupPrefill } from '@/services/hooks/use-signup'
 import { isApiFailure } from '@/types/api-response'
 
 import { RegisterForm } from './register-form'

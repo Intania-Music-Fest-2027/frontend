@@ -1,10 +1,5 @@
 import { env } from '@/lib/env'
-
-/**
- * student: Google shows only @student.chula.ac.th accounts.
- * other: any Google account (for the outsider round).
- */
-export type GoogleAccount = 'student' | 'other'
+import { GoogleAccount } from '@/types/auth'
 
 /**
  * The backend redirects to Google, so open this URL as a full page load, not with fetch.

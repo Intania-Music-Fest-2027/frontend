@@ -1,4 +1,4 @@
-import type { Gender, PickableUserType } from '@/services/api/signup'
+import { Gender, PickableUserType } from '@/types/auth'
 
 export const GENDER_OPTIONS: { value: Gender; label: string }[] = [
   { value: 'male', label: 'ชาย' },

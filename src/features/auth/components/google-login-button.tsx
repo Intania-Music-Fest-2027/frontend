@@ -1,7 +1,8 @@
 import Image from 'next/image'
 
 import { Button } from '@/components/ui/button'
-import { getGoogleLoginUrl, type GoogleAccount } from '@/services/api/auth'
+import { getGoogleLoginUrl } from '@/services/api/auth'
+import { GoogleAccount } from '@/types/auth'
 
 type Props = {
   account: GoogleAccount

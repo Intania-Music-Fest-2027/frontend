@@ -1,7 +1,7 @@
 import { Card, CardContent } from '@/components/ui/card'
-import type { SignupPrefill } from '@/services/api/signup'
 
 import { facultyName } from '../constants'
+import { SignupPrefill } from '@/types/auth'
 
 /** The Google account being registered. Students also see the details read from their email. */
 export function AccountSummary({ prefill }: { prefill: SignupPrefill }) {

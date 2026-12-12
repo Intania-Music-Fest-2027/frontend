@@ -11,8 +11,7 @@ import { Button } from '@/components/ui/button'
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Checkbox } from '@/components/ui/checkbox'
 import { Field, FieldContent, FieldError, FieldLabel } from '@/components/ui/field'
-import type { SignupPrefill } from '@/services/api/signup'
-import { useSignup } from '@/services/hook/use-signup'
+import { useSignup } from '@/services/hooks/use-signup'
 
 import { clearInviteRef, readInviteRef } from '../../invite-ref'
 import { ENG_GROUP_OPTIONS, GENDER_OPTIONS, PDPA_TEXT, USER_TYPE_OPTIONS } from '../constants'
@@ -20,6 +19,7 @@ import { createRegisterSchema, formatPhone, toSignupBody, type RegisterFormValue
 import { getSignupErrorAction } from '../signup-error'
 import { AccountSummary } from './account-summary'
 import { ChoiceField, TextField } from './form-fields'
+import { SignupPrefill } from '@/types/auth'
 
 export function RegisterForm({ prefill }: { prefill: SignupPrefill }) {
   const router = useRouter()
