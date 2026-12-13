@@ -11,7 +11,7 @@ type Props = {
 // A plain <a>, not next/link: the backend redirects to Google, so this must be a full page load.
 export function GoogleLoginButton({ account }: Props) {
   return (
-    <Button asChild variant="secondary" className="h-14 w-full gap-2 text-base font-semibold">
+    <Button asChild variant="secondary" className="h-12 w-full gap-2 text-base font-semibold">
       <a href={getGoogleLoginUrl(account)}>
         เข้าสู่ระบบด้วยบัญชี
         <Image src="/images/cu-logo.png" alt="CU" width={40} height={26} />
