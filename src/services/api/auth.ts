@@ -8,5 +8,5 @@ import { GoogleAccount } from '@/types/auth'
  */
 export function getGoogleLoginUrl(account: GoogleAccount): string {
   const params = new URLSearchParams({ account })
-  return `${env.NEXT_PUBLIC_API_URL}/auth/google/login?${params}`
+  return `${env.NEXT_PUBLIC_API_URL}/v1/auth/google/login?${params}`
 }
