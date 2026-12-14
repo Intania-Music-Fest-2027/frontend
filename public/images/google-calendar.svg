@@ -1,0 +1,14 @@
+<svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M17.5 0H2.5C1.11929 0 0 1.11929 0 2.5V17.5C0 18.8807 1.11929 20 2.5 20H17.5C18.8807 20 20 18.8807 20 17.5V2.5C20 1.11929 18.8807 0 17.5 0Z" fill="#4285F4"/>
+<mask id="gcal-edge" fill="white">
+<path d="M17.5 0H2.5C1.11929 0 0 1.11929 0 2.5V17.5C0 18.8807 1.11929 20 2.5 20H17.5C18.8807 20 20 18.8807 20 17.5V2.5C20 1.11929 18.8807 0 17.5 0Z"/>
+</mask>
+<path d="M2.5 0H17.5C18.8807 0 20 1.11929 20 2.5V17.5C20 18.8807 18.8807 20 17.5 20H2.5C1.11929 20 0 18.8807 0 17.5V2.5C0 1.11929 1.11929 0 2.5 0Z" stroke-width="1.66667" stroke="white" mask="url(#gcal-edge)"/>
+<path transform="translate(15 0)" d="M0.416667 0.416667H4.58333V4.58333H0.416667V0.416667Z" fill="#1967D2" stroke-width="0.833333" stroke="white"/>
+<path transform="translate(15 5)" d="M5 0H0V10H5V0Z" fill="#FBBC04"/>
+<path transform="translate(5 15)" d="M10 0H0V5H10V0Z" fill="#34A853"/>
+<path transform="translate(0 15)" d="M4.16667 0H0.833333C0.373096 0 0 0.373096 0 0.833333V4.16667C0 4.6269 0.373096 5 0.833333 5H4.16667C4.6269 5 5 4.6269 5 4.16667V0.833333C5 0.373096 4.6269 0 4.16667 0Z" fill="#188038"/>
+<path transform="translate(15 15)" d="M0 0H5L0 5V0Z" fill="#EA4335"/>
+<path transform="translate(5 5)" d="M10 0H0V10H10V0Z" fill="white"/>
+<text x="10.33" y="13.05" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="700" font-size="6.667" fill="#1A73E8">31</text>
+</svg>
