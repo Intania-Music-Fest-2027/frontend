@@ -1,11 +1,28 @@
+import { dehydrate, HydrationBoundary, QueryClient } from '@tanstack/react-query'
 import { ChevronLeft } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { Suspense } from 'react'
 
-import { AdminDashboardView } from '@/features/admin/dashboard/components/admin-dashboard-view'
+import {
+  AdminDashboardSkeleton,
+  AdminDashboardView,
+} from '@/features/admin/dashboard/components/admin-dashboard-view'
+import { adminDashboardQueryOptions } from '@/services/hooks/use-admin'
 
 export const metadata: Metadata = {
   title: 'Admin Dashboard',
+}
+
+async function AdminDashboardContent() {
+  const queryClient = new QueryClient()
+  await queryClient.query(adminDashboardQueryOptions).catch(() => {})
+
+  return (
+    <HydrationBoundary state={dehydrate(queryClient)}>
+      <AdminDashboardView />
+    </HydrationBoundary>
+  )
 }
 
 export default function AdminDashboardPage() {
@@ -21,7 +38,9 @@ export default function AdminDashboardPage() {
         </Link>
         <h1 className="text-2xl font-bold tracking-tight text-white">Admin Dashboard</h1>
       </div>
-      <AdminDashboardView />
+      <Suspense fallback={<AdminDashboardSkeleton />}>
+        <AdminDashboardContent />
+      </Suspense>
     </div>
   )
 }

@@ -87,7 +87,7 @@ function Notice({ message, children }: { message: string; children?: React.React
   )
 }
 
-function AdminDashboardSkeleton() {
+export function AdminDashboardSkeleton() {
   return (
     <div className="flex flex-col gap-4" aria-busy="true" aria-label="กำลังโหลด">
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
