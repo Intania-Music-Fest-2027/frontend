@@ -15,10 +15,13 @@ export const CHART_PALETTE = [
   '#14b8a6',
 ] as const
 
-export const MUTED_SLICE_COLOR = '#a3898c'
-export const REGISTERED_COLOR = '#fff5f5'
-export const REMAINING_COLOR = '#64232a'
-export const DAILY_BAR_COLOR = '#fff0f1'
+export const MUTED_SLICE_COLOR = '#9a8083'
+export const REGISTERED_COLOR = '#e31b23'
+export const REMAINING_COLOR = '#3a0c10'
+export const DAILY_BAR_COLOR = '#ffffff'
+
+export const DASHBOARD_CARD_CLASS =
+  'rounded-lg border-2 border-white/25 bg-[#160204] ring-0 shadow-[4px_4px_0_#090102]'
 
 export const GENDER_LABELS: Record<GenderKey, string> = Object.fromEntries(
   GENDER_OPTIONS.map((option) => [option.value, option.label]),

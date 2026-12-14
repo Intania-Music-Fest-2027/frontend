@@ -11,6 +11,7 @@ import {
 } from '@/components/ui/chart'
 import { cn } from '@/utils/cn'
 
+import { DASHBOARD_CARD_CLASS } from '../const'
 import { formatPercentage, PieChartItem } from '../utils'
 
 export interface StatsPieChartProps {
@@ -40,7 +41,7 @@ export const StatsPieChart = ({
   )
 
   return (
-    <Card className={cn('flex h-full flex-col py-5', className)}>
+    <Card className={cn(DASHBOARD_CARD_CLASS, 'flex h-full flex-col py-5', className)}>
       <CardHeader className="px-5">
         <CardTitle className="text-base font-semibold">{title}</CardTitle>
       </CardHeader>

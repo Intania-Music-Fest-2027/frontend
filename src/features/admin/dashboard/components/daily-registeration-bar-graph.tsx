@@ -10,7 +10,7 @@ import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/
 import { DailySignUp } from '@/types/admin/dashboard'
 import { cn } from '@/utils/cn'
 
-import { DAILY_REGISTRATION_CHART_CONFIG } from '../const'
+import { DAILY_REGISTRATION_CHART_CONFIG, DASHBOARD_CARD_CLASS } from '../const'
 
 dayjs.extend(buddhistEra)
 
@@ -26,7 +26,7 @@ export const DailyRegisterationBarGraph = ({
   className,
 }: DailyRegisterationBarGraphProps) => {
   return (
-    <Card className={cn('py-5', className)}>
+    <Card className={cn(DASHBOARD_CARD_CLASS, 'py-5', className)}>
       <CardHeader className="px-5">
         <CardTitle className="text-base font-semibold">{title}</CardTitle>
       </CardHeader>

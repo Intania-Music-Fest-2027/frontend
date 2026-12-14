@@ -6,7 +6,12 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart'
 import { cn } from '@/utils/cn'
 
-import { REGISTERED_COLOR, REMAINING_COLOR, TARGET_PROGRESS_CHART_CONFIG } from '../const'
+import {
+  DASHBOARD_CARD_CLASS,
+  REGISTERED_COLOR,
+  REMAINING_COLOR,
+  TARGET_PROGRESS_CHART_CONFIG,
+} from '../const'
 import { formatPercentage } from '../utils'
 
 export interface TargetRegisterProgressCircleProps {
@@ -72,7 +77,7 @@ export const TargetRegisterProgressCircle = ({
   ]
 
   return (
-    <Card className={cn('flex h-full flex-col py-5', className)}>
+    <Card className={cn(DASHBOARD_CARD_CLASS, 'flex h-full flex-col py-5', className)}>
       <CardHeader className="px-5">
         <CardTitle className="text-base font-semibold">
           เป้าหมาย {safeTarget.toLocaleString()} คน

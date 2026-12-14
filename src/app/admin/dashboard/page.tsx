@@ -31,12 +31,14 @@ export default function AdminDashboardPage() {
       <div className="flex flex-col gap-2">
         <Link
           href="/admin"
-          className="inline-flex w-fit items-center gap-1 text-sm font-medium text-red-200 transition-colors hover:text-white"
+          className="inline-flex w-fit items-center gap-1 text-sm font-medium text-white/90 transition-colors hover:text-white"
         >
           <ChevronLeft className="size-4" />
           กลับไปหน้า Admin Portal
         </Link>
-        <h1 className="text-2xl font-bold tracking-tight text-white">Admin Dashboard</h1>
+        <h1 className="w-fit bg-[#160204] px-3.5 py-1.5 text-2xl font-bold tracking-tight text-white shadow-[4px_4px_0_#ffffff]">
+          Admin Dashboard
+        </h1>
       </div>
       <Suspense fallback={<AdminDashboardSkeleton />}>
         <AdminDashboardContent />
