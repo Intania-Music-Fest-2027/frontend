@@ -1,6 +1,7 @@
 import { dehydrate, HydrationBoundary, QueryClient } from '@tanstack/react-query'
 import { ChevronLeft } from 'lucide-react'
 import type { Metadata } from 'next'
+import { io } from 'next/cache'
 import Link from 'next/link'
 import { Suspense } from 'react'
 
@@ -15,6 +16,7 @@ export const metadata: Metadata = {
 }
 
 async function AdminDashboardContent() {
+  await io()
   const queryClient = new QueryClient()
   await queryClient.query(adminDashboardQueryOptions).catch(() => {})
 
