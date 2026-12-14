@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Noto_Sans_Thai } from 'next/font/google'
+import { Anuphan, Noto_Sans_Thai } from 'next/font/google'
 import './globals.css'
 import { Providers } from './providers'
 
@@ -9,6 +9,13 @@ const notoSansThai = Noto_Sans_Thai({
   weight: ['400', '500', '600', '700'],
 })
 
+// Card and button text in the redesigned screens (Figma "Anuphan").
+const anuphan = Anuphan({
+  variable: '--font-anuphan',
+  subsets: ['thai', 'latin'],
+  weight: ['400', '500', '600'],
+})
+
 export const metadata: Metadata = {
   title: 'Intania Music Fest 2027',
   description: 'ลงทะเบียน สะสม Point และรับบัตรเข้างาน Intania Music Fest 2027',
@@ -16,7 +23,10 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="th" className={`dark ${notoSansThai.variable} h-full antialiased`}>
+    <html
+      lang="th"
+      className={`dark ${notoSansThai.variable} ${anuphan.variable} h-full antialiased`}
+    >
       <body className="min-h-full flex flex-col">
         <Providers>{children}</Providers>
       </body>
