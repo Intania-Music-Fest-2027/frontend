@@ -4,6 +4,8 @@
  * on the frontend domain until sign-up, then sent as inviterCode.
  */
 
+import { env } from '@/lib/env'
+
 export const INVITE_REF_COOKIE = 'imf_invite_ref'
 export const INVITE_REF_MAX_AGE = 60 * 60 // 1 hour: enough to sign in and fill the form
 
@@ -29,4 +31,9 @@ export function readInviteRef(): string {
 
 export function clearInviteRef(): void {
   document.cookie = `${INVITE_REF_COOKIE}=; path=/; max-age=0`
+}
+
+/** The link a member shares to invite friends, in the same form the backend builds. */
+export function getInviteLink(code: string): string {
+  return `${env.NEXT_PUBLIC_APP_URL}/web/register?ref=${encodeURIComponent(code)}`
 }
