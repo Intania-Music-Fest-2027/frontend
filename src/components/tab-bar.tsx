@@ -1,0 +1,163 @@
+import Link from 'next/link'
+
+import { cn } from '@/utils/cn'
+
+export type Tab = 'home' | 'rank' | 'ticket' | 'contact' | 'profile' | 'login'
+
+type Props = {
+  /** The tab of the current page, drawn in the active color. */
+  active?: Tab
+  /** Guests get "เข้าสู่ระบบ" instead of "โปรไฟล์", and a lock on the ticket. */
+  signedIn: boolean
+}
+
+type Item = { tab: Tab; href: string; label: string; icon: React.ReactNode }
+
+/**
+ * Bottom navigation from the Figma redesign ("Tab Bar/Guest" and "Tab Bar/Early").
+ * Fixed to the bottom of the screen: pages leave pb-28 free under their content.
+ */
+export function TabBar({ active, signedIn }: Props) {
+  const left: Item[] = [
+    { tab: 'home', href: '/', label: 'Home', icon: <HomeIcon /> },
+    { tab: 'rank', href: '/rank', label: 'อันดับกลุ่ม', icon: <UsersIcon /> },
+  ]
+  const right: Item[] = [
+    { tab: 'contact', href: '/contact', label: 'ติดตาม', icon: <BellIcon /> },
+    signedIn
+      ? { tab: 'profile', href: '/profile', label: 'โปรไฟล์', icon: <UserIcon /> }
+      : { tab: 'login', href: '/login', label: 'เข้าสู่ระบบ', icon: <LoginIcon /> },
+  ]
+
+  return (
+    <nav
+      aria-label="เมนูหลัก"
+      className="fixed inset-x-0 bottom-0 z-40 border-t border-white/12 bg-bg-tabbar pb-[max(1.5rem,env(safe-area-inset-bottom))]"
+    >
+      <div className="relative mx-auto flex h-16 max-w-[430px] justify-between px-1.5">
+        {left.map((item) => (
+          <TabLink key={item.tab} item={item} active={item.tab === active} />
+        ))}
+        <div className="w-18 shrink-0" />
+        {right.map((item) => (
+          <TabLink key={item.tab} item={item} active={item.tab === active} />
+        ))}
+
+        {/* The ticket sits on a red disc that rises above the bar. */}
+        <Link
+          href="/ticket"
+          aria-current={active === 'ticket' ? 'page' : undefined}
+          className="absolute -top-[27px] left-1/2 flex w-20 -translate-x-1/2 flex-col items-center gap-1 text-[11.5px] font-semibold text-white"
+        >
+          <span className="relative flex size-16 items-center justify-center rounded-full border-5 border-bg-tabbar bg-primary drop-shadow-[0_6px_9px_#d9141c73]">
+            <TicketIcon />
+            {!signedIn && (
+              <span className="absolute top-[35px] left-[35px] flex size-6 items-center justify-center rounded-full border-2 border-bg-tabbar bg-white">
+                <LockIcon />
+              </span>
+            )}
+          </span>
+          บัตรเข้างาน
+        </Link>
+      </div>
+    </nav>
+  )
+}
+
+function TabLink({ item, active }: { item: Item; active: boolean }) {
+  return (
+    <Link
+      href={item.href}
+      aria-current={active ? 'page' : undefined}
+      className={cn(
+        'flex w-18 shrink-0 flex-col items-center gap-[3px] pt-3 text-[11.5px] font-medium text-text-muted',
+        active && 'font-bold text-brand-active',
+      )}
+    >
+      {item.icon}
+      {item.label}
+    </Link>
+  )
+}
+
+// Icons from the Figma file (Icon/home, Icon/users, ...), drawn in currentColor so a tab can
+// change color when it is active.
+
+const stroke = {
+  fill: 'none',
+  stroke: 'currentColor',
+  strokeWidth: 2,
+  strokeLinecap: 'round',
+  strokeLinejoin: 'round',
+} as const
+
+function HomeIcon() {
+  return (
+    <svg aria-hidden width={24} height={24} viewBox="0 0 24 24" {...stroke}>
+      <path d="M3 10.5L12 3L21 10.5V20C21 20.2652 20.8946 20.5196 20.7071 20.7071C20.5196 20.8946 20.2652 21 20 21H15V15H9V21H4C3.73478 21 3.48043 20.8946 3.29289 20.7071C3.10536 20.5196 3 20.2652 3 20V10.5Z" />
+    </svg>
+  )
+}
+
+function UsersIcon() {
+  return (
+    <svg aria-hidden width={24} height={24} viewBox="0 0 24 24" {...stroke}>
+      <path d="M12.5 8C12.5 9.933 10.933 11.5 9 11.5C7.067 11.5 5.5 9.933 5.5 8C5.5 6.067 7.067 4.5 9 4.5C10.933 4.5 12.5 6.067 12.5 8Z" />
+      <path d="M2.5 20C2.5 18.2761 3.18482 16.6228 4.40381 15.4038C5.62279 14.1848 7.27609 13.5 9 13.5C10.7239 13.5 12.3772 14.1848 13.5962 15.4038C14.8152 16.6228 15.5 18.2761 15.5 20" />
+      <path d="M16 4.5C16.9283 4.5 17.8185 4.86875 18.4749 5.52513C19.1313 6.1815 19.5 7.07174 19.5 8C19.5 8.92826 19.1313 9.8185 18.4749 10.4749C17.8185 11.1313 16.9283 11.5 16 11.5M18 14.5C19.016 15.0274 19.8748 15.8137 20.4894 16.7795C21.104 17.7453 21.4526 18.8562 21.5 20" />
+    </svg>
+  )
+}
+
+function BellIcon() {
+  return (
+    <svg aria-hidden width={24} height={24} viewBox="0 0 24 24" {...stroke}>
+      <path d="M6 8C6 6.4087 6.63214 4.88258 7.75736 3.75736C8.88258 2.63214 10.4087 2 12 2C13.5913 2 15.1174 2.63214 16.2426 3.75736C17.3679 4.88258 18 6.4087 18 8C18 15 21 17 21 17H3C3 17 6 15 6 8Z" />
+      <path d="M10.3 21C10.4674 21.3044 10.7134 21.5583 11.0125 21.7352C11.3115 21.912 11.6526 22.0053 12 22.0053C12.3474 22.0053 12.6885 21.912 12.9875 21.7352C13.2866 21.5583 13.5326 21.3044 13.7 21" />
+    </svg>
+  )
+}
+
+function UserIcon() {
+  return (
+    <svg aria-hidden width={24} height={24} viewBox="0 0 24 24" {...stroke}>
+      <path d="M16 8C16 10.2091 14.2091 12 12 12C9.79086 12 8 10.2091 8 8C8 5.79086 9.79086 4 12 4C14.2091 4 16 5.79086 16 8Z" />
+      <path d="M4 21C4 18.8783 4.84285 16.8434 6.34315 15.3431C7.84344 13.8429 9.87827 13 12 13C14.1217 13 16.1566 13.8429 17.6569 15.3431C19.1571 16.8434 20 18.8783 20 21" />
+    </svg>
+  )
+}
+
+function LoginIcon() {
+  return (
+    <svg aria-hidden width={24} height={24} viewBox="0 0 24 24" {...stroke}>
+      <path d="M15 3H19C19.5304 3 20.0391 3.21071 20.4142 3.58579C20.7893 3.96086 21 4.46957 21 5V19C21 19.5304 20.7893 20.0391 20.4142 20.4142C20.0391 20.7893 19.5304 21 19 21H15" />
+      <path d="M10 7L15 12L10 17M15 12H3" />
+    </svg>
+  )
+}
+
+function TicketIcon() {
+  return (
+    <svg aria-hidden width={28} height={28} viewBox="0 0 28 28" {...stroke} strokeWidth={2.33333}>
+      <path d="M3.5 7H24.5V11.6667C23.8812 11.6667 23.2877 11.9125 22.8501 12.3501C22.4125 12.7877 22.1667 13.3812 22.1667 14C22.1667 14.6188 22.4125 15.2123 22.8501 15.6499C23.2877 16.0875 23.8812 16.3333 24.5 16.3333V21H3.5V16.3333C4.11884 16.3333 4.71233 16.0875 5.14992 15.6499C5.5875 15.2123 5.83333 14.6188 5.83333 14C5.83333 13.3812 5.5875 12.7877 5.14992 12.3501C4.71233 11.9125 4.11884 11.6667 3.5 11.6667V7Z" />
+      <path d="M17.5 7V9.33333M17.5 12.8333V15.1667M17.5 18.6667V21" />
+    </svg>
+  )
+}
+
+function LockIcon() {
+  return (
+    <svg
+      aria-hidden
+      width={12}
+      height={12}
+      viewBox="0 0 12 12"
+      {...stroke}
+      strokeWidth={1}
+      className="text-brand-red-dark"
+    >
+      <path d="M3.5 5.5H8.5C9.05228 5.5 9.5 5.94772 9.5 6.5V9.5C9.5 10.0523 9.05228 10.5 8.5 10.5H3.5C2.94772 10.5 2.5 10.0523 2.5 9.5V6.5C2.5 5.94772 2.94772 5.5 3.5 5.5Z" />
+      <path d="M4 5.5V4C4 3.46957 4.21071 2.96086 4.58579 2.58579C4.96086 2.21071 5.46957 2 6 2C6.53043 2 7.03914 2.21071 7.41421 2.58579C7.78929 2.96086 8 3.46957 8 4V5.5" />
+    </svg>
+  )
+}

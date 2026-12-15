@@ -39,7 +39,7 @@ export function createRegisterSchema({ needsEngGroup, canPickUserType }: SchemaO
 
   return z
     .object({
-      firstName: requiredText('กรุณากรอกชื่อ'),
+      firstName: requiredText('กรุณากรอกชื่อจริง'),
       lastName: requiredText('กรุณากรอกนามสกุล'),
       nickname: requiredText('กรุณากรอกชื่อเล่น').max(50),
       phone: z.string().refine((v) => /^0\d{9}$/.test(digitsOnly(v)), {
