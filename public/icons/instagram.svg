@@ -1,0 +1,20 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="Frame" clip-path="url(#clip0_0_137)">
+<path id="Vector" d="M44 0H16C7.16344 0 0 7.16344 0 16V44C0 52.8366 7.16344 60 16 60H44C52.8366 60 60 52.8366 60 44V16C60 7.16344 52.8366 0 44 0Z" fill="url(#paint0_linear_0_137)"/>
+<path id="Vector_2" d="M24 14H36C41.5228 14 46 18.4772 46 24V36C46 41.5228 41.5228 46 36 46H24C18.4772 46 14 41.5228 14 36V24C14 18.4772 18.4772 14 24 14Z" stroke-width="4" stroke="white"/>
+<path id="Vector_3" d="M37.5 30C37.5 34.1421 34.1421 37.5 30 37.5C25.8579 37.5 22.5 34.1421 22.5 30C22.5 25.8579 25.8579 22.5 30 22.5C34.1421 22.5 37.5 25.8579 37.5 30Z" stroke-width="4" stroke="white"/>
+<path id="Vector_4" d="M40 22.5C41.3807 22.5 42.5 21.3807 42.5 20C42.5 18.6193 41.3807 17.5 40 17.5C38.6193 17.5 37.5 18.6193 37.5 20C37.5 21.3807 38.6193 22.5 40 22.5Z" fill="white"/>
+</g>
+<defs>
+<linearGradient id="paint0_linear_0_137" x1="0" y1="60" x2="60" y2="0" gradientUnits="userSpaceOnUse">
+<stop stop-color="#FEDA75"/>
+<stop offset="0.35" stop-color="#FA7E1E"/>
+<stop offset="0.6" stop-color="#D62976"/>
+<stop offset="0.85" stop-color="#962FBF"/>
+<stop offset="1" stop-color="#4F5BD5"/>
+</linearGradient>
+<clipPath id="clip0_0_137">
+<rect width="60" height="60" fill="white"/>
+</clipPath>
+</defs>
+</svg>
