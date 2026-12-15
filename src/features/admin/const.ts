@@ -1,4 +1,4 @@
-import { BarChart3 } from 'lucide-react'
+import { BarChart3, Settings } from 'lucide-react'
 
 export const ADMIN_CARD_WRAPPER_CLASS = 'drop-shadow-[4px_4px_0_var(--color-bg-deep)]'
 
@@ -11,5 +11,11 @@ export const ADMIN_PORTAL_ITEMS = [
     title: 'Dashboard',
     description: 'ยอดลงทะเบียน สัดส่วนผู้สมัคร และกราฟรายวัน',
     icon: BarChart3,
+  },
+  {
+    href: '/admin/settings',
+    title: 'Settings',
+    description: 'ปิด/เปิดรอบการลงทะเบียน และหน้าต่าง ๆ ของเว็บไซต์',
+    icon: Settings,
   },
 ] as const
