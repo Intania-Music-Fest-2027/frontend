@@ -1,6 +1,9 @@
 import type { Metadata } from 'next'
+import { Suspense } from 'react'
 
+import { TabBar } from '@/components/tab-bar'
 import { GroupRankView } from '@/features/rank/components/group-rank-view'
+import { getSignedInUser } from '@/lib/signed-in-user'
 
 export const metadata: Metadata = {
   title: 'อันดับกลุ่ม | Intania Music Fest 2027',
@@ -8,11 +11,24 @@ export const metadata: Metadata = {
 
 export default function RankPage() {
   return (
-    <main className="flex flex-1 justify-center bg-[linear-gradient(to_bottom,var(--color-header)_0%,#3a0507_18%,var(--color-background)_40%)]">
-      <div className="flex w-full max-w-[430px] flex-col px-5 pt-10 pb-12">
-        <h1 className="mb-6 text-2xl font-bold">อันดับกลุ่ม</h1>
-        <GroupRankView />
-      </div>
-    </main>
+    <Suspense fallback={<main className="flex-1 bg-primary" />}>
+      <Rank />
+    </Suspense>
+  )
+}
+
+// Reads the session cookie, so it renders inside <Suspense> (Cache Components).
+async function Rank() {
+  const user = await getSignedInUser()
+
+  return (
+    <>
+      <main className="flex flex-1 justify-center bg-primary">
+        <div className="w-full max-w-[430px] pb-28">
+          <GroupRankView myGroup={user?.engGroup ?? null} />
+        </div>
+      </main>
+      <TabBar active="rank" signedIn={user !== null} />
+    </>
   )
 }
