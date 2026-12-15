@@ -1,16 +1,13 @@
 'use client'
 
 import { zodResolver } from '@hookform/resolvers/zod'
+import Image from 'next/image'
 import { useRouter } from 'next/navigation'
 import { useState } from 'react'
-import { Controller, useForm, useWatch } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
 import { toast } from 'sonner'
 
-import { Alert, AlertDescription } from '@/components/ui/alert'
-import { Button } from '@/components/ui/button'
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
-import { Checkbox } from '@/components/ui/checkbox'
-import { Field, FieldContent, FieldError, FieldLabel } from '@/components/ui/field'
+import { FoldedSubmitButton } from '@/components/folded-button'
 import { useSignup } from '@/services/hooks/use-signup'
 
 import { clearInviteRef, readInviteRef } from '../../invite-ref'
@@ -18,9 +15,11 @@ import { ENG_GROUP_OPTIONS, GENDER_OPTIONS, PDPA_TEXT, USER_TYPE_OPTIONS } from 
 import { createRegisterSchema, formatPhone, toSignupBody, type RegisterFormValues } from '../schema'
 import { getSignupErrorAction } from '../signup-error'
 import { AccountSummary } from './account-summary'
-import { ChoiceField, TextField } from './form-fields'
+import { CheckboxField, ChoiceField, SectionHeading, TextField } from './form-fields'
+import { RegisterCard } from './register-card'
 import { SignupPrefill } from '@/types/auth'
 
+/** Figma "F-02 / Register — Eng": the sign-up form, with the submit button in a dark panel. */
 export function RegisterForm({ prefill }: { prefill: SignupPrefill }) {
   const router = useRouter()
   const signup = useSignup()
@@ -78,124 +77,144 @@ export function RegisterForm({ prefill }: { prefill: SignupPrefill }) {
   })
 
   return (
-    <form onSubmit={onSubmit} noValidate className="flex flex-col gap-4">
-      <AccountSummary prefill={prefill} />
+    <form onSubmit={onSubmit} noValidate className="flex flex-1 flex-col">
+      <RegisterCard>
+        <div className="flex flex-col gap-6">
+          <AccountSummary prefill={prefill} />
 
-      <Section title="ข้อมูลส่วนตัว">
-        <div className="grid grid-cols-2 gap-3">
-          <TextField control={form.control} name="firstName" label="ชื่อ" autoComplete="given-name" />
-          <TextField
-            control={form.control}
-            name="lastName"
-            label="นามสกุล"
-            autoComplete="family-name"
-          />
-        </div>
-        <TextField control={form.control} name="nickname" label="ชื่อเล่น" autoComplete="nickname" />
-        <TextField
-          control={form.control}
-          name="phone"
-          label="เบอร์โทร"
-          type="tel"
-          inputMode="numeric"
-          autoComplete="tel-national"
-          placeholder="081-234-5678"
-          format={formatPhone}
-        />
-        <ChoiceField
-          control={form.control}
-          name="gender"
-          label="เพศ"
-          options={GENDER_OPTIONS}
-          className="grid-cols-4"
-        />
-      </Section>
+          <section className="flex flex-col gap-4">
+            <SectionHeading>ข้อมูลส่วนตัว</SectionHeading>
+            <div className="flex flex-col gap-3">
+              <TextField
+                control={form.control}
+                name="firstName"
+                label="ชื่อจริง"
+                placeholder="อินทาเนีย"
+                autoComplete="given-name"
+              />
+              <TextField
+                control={form.control}
+                name="lastName"
+                label="นามสกุล"
+                placeholder="มิวสิค"
+                autoComplete="family-name"
+              />
+              <TextField
+                control={form.control}
+                name="nickname"
+                label="ชื่อเล่น"
+                placeholder="เฟส"
+                autoComplete="nickname"
+              />
+              <TextField
+                control={form.control}
+                name="phone"
+                label="เบอร์โทรศัพท์"
+                description="รูปแบบ xxx-xxx-xxxx"
+                type="tel"
+                inputMode="numeric"
+                autoComplete="tel-national"
+                placeholder="067-123-4589"
+                format={formatPhone}
+              />
+              <ChoiceField
+                control={form.control}
+                name="gender"
+                label="เพศ"
+                options={GENDER_OPTIONS}
+                className="grid-cols-2 gap-2"
+              />
+            </div>
+          </section>
 
-      {schemaOptions.needsEngGroup && (
-        <Section title="Group">
-          <ChoiceField
-            control={form.control}
-            name="engGroup"
-            label="เลือก Group ของคุณ"
-            options={ENG_GROUP_OPTIONS}
-            className="grid-cols-6"
-          />
-        </Section>
-      )}
-
-      {schemaOptions.canPickUserType && (
-        <Section title="สถานะ">
-          <ChoiceField
-            control={form.control}
-            name="userType"
-            label="คุณเป็น"
-            options={USER_TYPE_OPTIONS}
-            className="grid-cols-3"
-          />
-          {userType === 'other' && (
-            <TextField control={form.control} name="userTypeOther" label="โปรดระบุ" />
+          {schemaOptions.needsEngGroup && (
+            <section className="flex flex-col gap-4">
+              <SectionHeading>กรุ๊ปของคุณ</SectionHeading>
+              <ChoiceField
+                control={form.control}
+                name="engGroup"
+                label={<span className="font-display">Group</span>}
+                options={ENG_GROUP_OPTIONS}
+                className="grid-cols-6 gap-1"
+                optionClassName="px-0 font-display"
+              />
+            </section>
           )}
-        </Section>
-      )}
 
-      <Section title="รหัสเชิญเพื่อน">
-        <TextField
-          control={form.control}
-          name="inviterCode"
-          label="ถ้าเพื่อนชวนมา ใส่รหัสของเพื่อนเพื่อรับ Point ทั้งคู่"
-          description={invitedCode ? 'กรอกให้แล้วจากลิงก์ที่เพื่อนส่งมา' : 'ไม่มีก็เว้นว่างได้'}
-          maxLength={6}
-          autoCapitalize="characters"
-          autoComplete="off"
-          placeholder="AB12CD"
-          className="font-semibold tracking-[0.3em] uppercase placeholder:tracking-[0.3em]"
-        />
-      </Section>
+          {schemaOptions.canPickUserType && (
+            <section className="flex flex-col gap-4">
+              <SectionHeading>สถานะ</SectionHeading>
+              <div className="flex flex-col gap-3">
+                <ChoiceField
+                  control={form.control}
+                  name="userType"
+                  label="คุณเป็น"
+                  options={USER_TYPE_OPTIONS}
+                  className="gap-2"
+                />
+                {userType === 'other' && (
+                  <TextField control={form.control} name="userTypeOther" label="โปรดระบุ" />
+                )}
+              </div>
+            </section>
+          )}
 
-      <Controller
-        control={form.control}
-        name="pdpaConsent"
-        render={({ field, fieldState }) => (
-          <Field orientation="horizontal" data-invalid={fieldState.invalid} className="px-1">
-            <Checkbox
-              ref={field.ref}
-              id={field.name}
-              name={field.name}
-              checked={field.value}
-              onCheckedChange={(checked) => field.onChange(checked === true)}
-              aria-invalid={fieldState.invalid}
-              className="mt-0.5 size-5"
+          <section className="flex flex-col gap-4">
+            <SectionHeading>รหัสชวนเพื่อน</SectionHeading>
+            <TextField
+              control={form.control}
+              name="inviterCode"
+              label={
+                <>
+                  <span className="font-display">Invitation Code</span>{' '}
+                  <span className="text-bg-base/50">(ไม่บังคับ)</span>
+                </>
+              }
+              description={invitedCode ? 'กรอกให้แล้วจากลิงก์ที่เพื่อนส่งมา' : 'ใส่รหัสเพื่อรับ Point ทั้งคู่'}
+              maxLength={6}
+              autoCapitalize="characters"
+              autoComplete="off"
+              placeholder="AB12CD"
+              className="tracking-[0.24em] uppercase"
             />
-            <FieldContent>
-              <FieldLabel htmlFor={field.name} className="leading-relaxed font-normal">
-                {PDPA_TEXT}
-              </FieldLabel>
-              {fieldState.invalid && <FieldError errors={[fieldState.error]} />}
-            </FieldContent>
-          </Field>
-        )}
-      />
+          </section>
 
-      {formError && (
-        <Alert variant="destructive">
-          <AlertDescription>{formError}</AlertDescription>
-        </Alert>
-      )}
+          <CheckboxField control={form.control} name="pdpaConsent" label={PDPA_TEXT} />
 
-      <Button type="submit" disabled={signup.isPending} className="mt-2 h-14 text-base font-bold">
-        {signup.isPending ? 'กำลังลงทะเบียน…' : 'ลงทะเบียน'}
-      </Button>
+          {formError && (
+            <p
+              role="alert"
+              className="flex items-center gap-2 border-2 border-brand-red-ink bg-surface-pink p-3 text-sm leading-[1.6] text-brand-red-ink"
+            >
+              <Image
+                src="/icons/alert-triangle.svg"
+                alt=""
+                width={16}
+                height={16}
+                className="shrink-0"
+              />
+              {formError}
+            </p>
+          )}
+        </div>
+      </RegisterCard>
+
+      {/* Dark panel with a slanted top edge at the end of the page. */}
+      <div className="relative mt-auto">
+        <div className="h-7 bg-bg-base [clip-path:polygon(0_100%,100%_0,100%_100%)]" />
+        <div className="-mt-px bg-bg-base px-5 pt-6 pb-14">
+          <FoldedSubmitButton variant="red" disabled={signup.isPending}>
+            <span className="relative">{signup.isPending ? 'กำลังลงทะเบียน…' : 'ลงทะเบียน'}</span>
+            <Image
+              src="/icons/login-white.svg"
+              alt=""
+              width={24}
+              height={24}
+              className="relative"
+            />
+          </FoldedSubmitButton>
+        </div>
+      </div>
     </form>
-  )
-}
-
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <Card>
-      <CardHeader>
-        <CardTitle className="font-bold">{title}</CardTitle>
-      </CardHeader>
-      <CardContent className="flex flex-col gap-4">{children}</CardContent>
-    </Card>
   )
 }
