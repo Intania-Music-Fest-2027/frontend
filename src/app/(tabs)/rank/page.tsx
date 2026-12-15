@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 
-import { TabBar } from '@/components/tab-bar'
 import { GroupRankView } from '@/features/rank/components/group-rank-view'
 import { getSignedInUser } from '@/lib/signed-in-user'
 
@@ -22,13 +21,10 @@ async function Rank() {
   const user = await getSignedInUser()
 
   return (
-    <>
-      <main className="flex flex-1 justify-center bg-primary">
-        <div className="w-full max-w-[430px] pb-28">
-          <GroupRankView myGroup={user?.engGroup ?? null} />
-        </div>
-      </main>
-      <TabBar active="rank" signedIn={user !== null} />
-    </>
+    <main className="flex flex-1 justify-center bg-primary">
+      <div className="w-full max-w-[430px] pb-28">
+        <GroupRankView myGroup={user?.engGroup ?? null} />
+      </div>
+    </main>
   )
 }

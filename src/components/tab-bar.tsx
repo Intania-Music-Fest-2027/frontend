@@ -1,4 +1,8 @@
+'use client'
+
 import Link from 'next/link'
+import { usePathname } from 'next/navigation'
+import { useState } from 'react'
 
 import { cn } from '@/utils/cn'
 
@@ -9,15 +13,48 @@ type Props = {
   active?: Tab
   /** Guests get "เข้าสู่ระบบ" instead of "โปรไฟล์", and a lock on the ticket. */
   signedIn: boolean
+  /** Called immediately when a tab starts client-side navigation. */
+  onSelect?: (tab: Tab) => void
 }
 
 type Item = { tab: Tab; href: string; label: string; icon: React.ReactNode }
 
+function activeTabFor(pathname: string): Tab | undefined {
+  if (pathname === '/') return 'home'
+  if (pathname === '/rank' || pathname.startsWith('/rank/')) return 'rank'
+  if (pathname === '/ticket' || pathname.startsWith('/ticket/')) return 'ticket'
+  if (pathname === '/contact' || pathname.startsWith('/contact/')) return 'contact'
+  if (pathname === '/profile' || pathname.startsWith('/profile/')) return 'profile'
+  if (pathname === '/login' || pathname.startsWith('/login/')) return 'login'
+  return undefined
+}
+
 /**
  * Bottom navigation from the Figma redesign ("Tab Bar/Guest" and "Tab Bar/Early").
- * Fixed to the bottom of the screen: pages leave pb-28 free under their content.
+ * Mounted in the shared `(tabs)` layout so it stays visible across tab switches.
  */
-export function TabBar({ active, signedIn }: Props) {
+export function TabBar({ signedIn }: { signedIn: boolean }) {
+  const pathname = usePathname()
+  const routeTab = activeTabFor(pathname)
+  // Optimistically highlight the clicked tab until `pathname` catches up; storing `from`
+  // lets the optimistic override expire automatically once the route changes.
+  const [pending, setPending] = useState<{ from: string; tab: Tab } | null>(null)
+  const active = pending && pending.from === pathname ? pending.tab : routeTab
+
+  return (
+    <TabBarView
+      active={active}
+      signedIn={signedIn}
+      onSelect={(tab) => setPending(tab === routeTab ? null : { from: pathname, tab })}
+    />
+  )
+}
+
+/**
+ * Stateless presentation of the bottom navigation (also safe as a Suspense fallback
+ * because it does not read router hooks). Fixed to the bottom: pages leave pb-28 free.
+ */
+export function TabBarView({ active, signedIn, onSelect }: Props) {
   const left: Item[] = [
     { tab: 'home', href: '/', label: 'Home', icon: <HomeIcon /> },
     { tab: 'rank', href: '/rank', label: 'อันดับกลุ่ม', icon: <UsersIcon /> },
@@ -36,17 +73,18 @@ export function TabBar({ active, signedIn }: Props) {
     >
       <div className="relative mx-auto flex h-16 max-w-[430px] justify-between px-1.5">
         {left.map((item) => (
-          <TabLink key={item.tab} item={item} active={item.tab === active} />
+          <TabLink key={item.tab} item={item} active={item.tab === active} onSelect={onSelect} />
         ))}
         <div className="w-18 shrink-0" />
         {right.map((item) => (
-          <TabLink key={item.tab} item={item} active={item.tab === active} />
+          <TabLink key={item.tab} item={item} active={item.tab === active} onSelect={onSelect} />
         ))}
 
         {/* The ticket sits on a red disc that rises above the bar. */}
         <Link
           href="/ticket"
           aria-current={active === 'ticket' ? 'page' : undefined}
+          onNavigate={() => onSelect?.('ticket')}
           className="absolute -top-[27px] left-1/2 flex w-20 -translate-x-1/2 flex-col items-center gap-1 text-[11.5px] font-semibold text-white"
         >
           <span className="relative flex size-16 items-center justify-center rounded-full border-5 border-bg-tabbar bg-primary drop-shadow-[0_6px_9px_#d9141c73]">
@@ -64,11 +102,20 @@ export function TabBar({ active, signedIn }: Props) {
   )
 }
 
-function TabLink({ item, active }: { item: Item; active: boolean }) {
+function TabLink({
+  item,
+  active,
+  onSelect,
+}: {
+  item: Item
+  active: boolean
+  onSelect?: (tab: Tab) => void
+}) {
   return (
     <Link
       href={item.href}
       aria-current={active ? 'page' : undefined}
+      onNavigate={() => onSelect?.(item.tab)}
       className={cn(
         'flex w-18 shrink-0 flex-col items-center gap-[3px] pt-3 text-[11.5px] font-medium text-text-muted',
         active && 'font-bold text-brand-active',

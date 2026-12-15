@@ -1,6 +1,5 @@
 import { Suspense } from 'react'
 
-import { TabBar } from '@/components/tab-bar'
 import { GuestHome } from '@/features/home/components/guest-home'
 import { MemberHome } from '@/features/home/components/member-home'
 import { getSignedInUser } from '@/lib/signed-in-user'
@@ -18,11 +17,6 @@ export default function HomePage() {
 async function Home() {
   const user = await getSignedInUser()
 
-  return (
-    <>
-      {/* TODO: pass the user's points once the backend has an API for them. */}
-      {user ? <MemberHome user={user} points={null} /> : <GuestHome />}
-      <TabBar active="home" signedIn={user !== null} />
-    </>
-  )
+  // TODO: pass the user's points once the backend has an API for them.
+  return user ? <MemberHome user={user} points={null} /> : <GuestHome />
 }
