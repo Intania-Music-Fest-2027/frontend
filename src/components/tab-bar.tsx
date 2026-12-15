@@ -87,7 +87,7 @@ export function TabBarView({ active, signedIn, onSelect }: Props) {
           onNavigate={() => onSelect?.('ticket')}
           className="absolute -top-[27px] left-1/2 flex w-20 -translate-x-1/2 flex-col items-center gap-1 text-[11.5px] font-semibold text-white"
         >
-          <span className="relative flex size-16 items-center justify-center rounded-full border-5 border-bg-tabbar bg-primary drop-shadow-[0_6px_9px_#d9141c73]">
+          <span className="relative flex size-16 items-center justify-center rounded-full border-5 border-bg-tabbar bg-primary">
             <TicketIcon />
             {!signedIn && (
               <span className="absolute top-[35px] left-[35px] flex size-6 items-center justify-center rounded-full border-2 border-bg-tabbar bg-white">
