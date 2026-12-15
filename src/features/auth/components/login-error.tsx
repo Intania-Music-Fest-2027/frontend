@@ -1,4 +1,4 @@
-import { Alert, AlertDescription } from '@/components/ui/alert'
+import Image from 'next/image'
 
 import { getLoginErrorMessage } from '../login-errors'
 
@@ -13,8 +13,12 @@ export async function LoginError({ searchParams }: Props) {
   if (!code) return null
 
   return (
-    <Alert variant="destructive">
-      <AlertDescription className="text-center">{getLoginErrorMessage(code)}</AlertDescription>
-    </Alert>
+    <p
+      role="alert"
+      className="flex items-center gap-2 bg-bg-base px-2 py-1 font-card text-sm leading-[1.6] font-medium text-white"
+    >
+      <Image src="/icons/alert-triangle.svg" alt="" width={16} height={16} className="shrink-0" />
+      {getLoginErrorMessage(code)}
+    </p>
   )
 }
