@@ -7,6 +7,7 @@ import { useGroupRanks } from '@/services/hooks/use-rank'
 import { isApiFailure } from '@/types/api-response'
 
 import { RankHeader } from './rank-header'
+import { RankSkeleton } from './rank-skeleton'
 import { RankTable } from './rank-table'
 import { TopGroups } from './top-groups'
 
@@ -77,19 +78,6 @@ function Notice({ message, children }: { message: string; children?: React.React
     <div role="alert" className="flex flex-col gap-6 bg-bg-base p-5">
       <p className="font-card text-lg leading-[1.6] font-medium text-white">{message}</p>
       {children}
-    </div>
-  )
-}
-
-function RankSkeleton() {
-  return (
-    <div className="flex animate-pulse flex-col gap-4" aria-busy="true" aria-label="กำลังโหลด">
-      <div className="h-22 bg-white/30" />
-      <div className="grid grid-cols-2 gap-4">
-        <div className="h-31 bg-bg-base/40" />
-        <div className="h-31 bg-bg-base/40" />
-      </div>
-      <div className="mt-2 h-[600px] bg-bg-base/40" />
     </div>
   )
 }

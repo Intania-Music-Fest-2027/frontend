@@ -1,20 +1,10 @@
-import { Suspense } from 'react'
-
 import { GuestHome } from '@/features/home/components/guest-home'
 import { MemberHome } from '@/features/home/components/member-home'
 import { getSignedInUser } from '@/lib/signed-in-user'
 
 // Figma "F-01 / Home": the guest poster, or the member's points once signed in.
-export default function HomePage() {
-  return (
-    <Suspense fallback={<main className="flex-1 bg-primary" />}>
-      <Home />
-    </Suspense>
-  )
-}
-
-// Reads the session cookie, so it renders inside <Suspense> (Cache Components).
-async function Home() {
+// Wrapped in Suspense by loading.tsx (Cache Components) because it reads the session cookie.
+export default async function HomePage() {
   const user = await getSignedInUser()
 
   // TODO: pass the user's points once the backend has an API for them.
