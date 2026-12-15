@@ -7,6 +7,7 @@ export type GoogleAccount = 'student' | 'other'
 export type Gender = 'male' | 'female' | 'lgbtq' | 'unspecified'
 export type PickableUserType = 'chula_staff' | 'chula_alumni' | 'other'
 export type UserType = 'eng_student' | 'chula_student' | PickableUserType
+export type Role = 'user' | 'staff' | 'admin'
 
 export interface SignupPrefill {
   email: string
@@ -47,6 +48,19 @@ export interface Profile {
   phone: string
   gender: Gender
   inviteCode: string
-  role: 'user' | 'staff' | 'admin'
+  role: Role
   createdAt: string
+}
+
+/**
+ * Only the fields sent are changed. Only names, nickname, phone, and gender can be edited.
+ */
+export interface UpdateProfileBody {
+  firstName?: string
+  lastName?: string
+  /** Empty string removes the nickname. */
+  nickname?: string
+  /** 10 digits starting with 0. */
+  phone?: string
+  gender?: Gender
 }
