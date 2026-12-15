@@ -1,35 +1,44 @@
-import { Card, CardContent } from '@/components/ui/card'
+import { cn } from '@/utils/cn'
 
 import { facultyName } from '../constants'
 import { SignupPrefill } from '@/types/auth'
 
-/** The Google account being registered. Students also see the details read from their email. */
+/**
+ * What we already know about the account. Students see the details read from their student ID
+ * (boxes that share their borders, as in Figma); everyone else sees the Google account's email.
+ */
 export function AccountSummary({ prefill }: { prefill: SignupPrefill }) {
-  return (
-    <Card>
-      <CardContent className="flex flex-col gap-3">
-        <div>
-          <p className="text-xs text-muted-foreground">บัญชีที่ใช้ลงทะเบียน</p>
-          <p className="mt-1 truncate font-semibold">{prefill.email}</p>
-        </div>
+  if (!prefill.studentId) {
+    return (
+      <dl>
+        <Detail label="บัญชีที่ใช้ลงทะเบียน" value={prefill.email} className="border-2 py-2" />
+      </dl>
+    )
+  }
 
-        {prefill.studentId && (
-          <dl className="grid grid-cols-3 gap-2 border-t pt-3">
-            <Detail label="รหัสนิสิต" value={prefill.studentId} />
-            <Detail label="ชั้นปี" value={`ปี ${prefill.year}`} />
-            <Detail label="คณะ" value={prefill.faculty ? facultyName(prefill.faculty) : '-'} />
-          </dl>
-        )}
-      </CardContent>
-    </Card>
+  return (
+    <dl className="flex">
+      <Detail label="รหัสนิสิต" value={prefill.studentId} className="border-2" />
+      <Detail label="ชั้นปี" value={`ปี ${prefill.year}`} className="border-y-2" />
+      <Detail
+        label="คณะ"
+        value={prefill.faculty ? facultyName(prefill.faculty) : '-'}
+        className="min-w-0 flex-1 border-2 py-2"
+      />
+    </dl>
   )
 }
 
-function Detail({ label, value }: { label: string; value: string }) {
+function Detail({ label, value, className }: { label: string; value: string; className?: string }) {
   return (
-    <div>
-      <dt className="text-xs text-muted-foreground">{label}</dt>
-      <dd className="font-semibold">{value}</dd>
+    <div
+      className={cn(
+        'flex flex-col justify-center border-bg-base px-2 py-1 leading-[1.6] text-bg-base min-[390px]:px-3',
+        className,
+      )}
+    >
+      <dt className="text-sm font-light">{label}</dt>
+      <dd className="truncate font-medium">{value}</dd>
     </div>
   )
 }

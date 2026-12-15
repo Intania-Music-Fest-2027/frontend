@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import Link from 'next/link'
 import { Suspense } from 'react'
 
+import { BackHeader } from '@/components/back-header'
 import { FoldedCard } from '@/components/folded-card'
 import { VinylRecord } from '@/components/vinyl-record'
 import { GoogleLoginButton } from '@/features/auth/components/google-login-button'
@@ -20,23 +20,7 @@ export default function LoginPage({ searchParams }: PageProps<'/login'>) {
       <div className="relative flex w-full max-w-[430px] flex-col gap-16 pt-20 pb-12">
         <VinylRecord className="absolute top-[-193px] left-full h-[388px] w-[390px] -translate-x-1/2" />
 
-        <div className="relative flex w-full gap-6 px-5">
-          <Link
-            href="/"
-            aria-label="กลับหน้าแรก"
-            className="flex size-13 shrink-0 items-center justify-center bg-bg-base shadow-[4px_4px_0_var(--color-brand-red-dark)]"
-          >
-            <Image src="/icons/back.svg" alt="" width={24} height={24} />
-          </Link>
-          <Image
-            src="/images/logo.png"
-            alt="Intania Music Fest"
-            width={200}
-            height={115}
-            priority
-            className="h-[115px] w-[200px] object-contain"
-          />
-        </div>
+        <BackHeader href="/" backLabel="กลับหน้าแรก" />
 
         <div className="relative flex flex-col gap-10 px-5">
           <FoldedCard>
