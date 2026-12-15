@@ -1,7 +1,7 @@
 import { dehydrate, HydrationBoundary, QueryClient } from '@tanstack/react-query'
-import { ChevronLeft } from 'lucide-react'
 import type { Metadata } from 'next'
 import { io } from 'next/cache'
+import Image from 'next/image'
 import Link from 'next/link'
 import { Suspense } from 'react'
 
@@ -29,19 +29,20 @@ async function AdminDashboardContent() {
 
 export default function AdminDashboardPage() {
   return (
-    <div className="flex flex-col gap-6">
-      <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-8">
+      <header className="flex items-center gap-4">
         <Link
           href="/admin"
-          className="inline-flex w-fit items-center gap-1 text-sm font-medium text-white/90 transition-colors hover:text-white"
+          aria-label="กลับไปหน้า Admin Portal"
+          className="flex size-13 shrink-0 items-center justify-center bg-bg-base shadow-[4px_4px_0_var(--color-brand-red-dark)] transition-transform active:translate-x-0.5 active:translate-y-0.5"
         >
-          <ChevronLeft className="size-4" />
-          กลับไปหน้า Admin Portal
+          <Image src="/icons/back.svg" alt="" width={24} height={24} />
         </Link>
-        <h1 className="w-fit bg-[#160204] px-3.5 py-1.5 text-2xl font-bold tracking-tight text-white shadow-[4px_4px_0_#ffffff]">
+        <h1 className="w-fit bg-bg-base px-4 py-2 text-xl font-semibold tracking-[-0.01em] text-white shadow-[4px_4px_0_var(--color-brand-red-dark)] sm:text-2xl">
           Admin Dashboard
         </h1>
-      </div>
+      </header>
+
       <Suspense fallback={<AdminDashboardSkeleton />}>
         <AdminDashboardContent />
       </Suspense>

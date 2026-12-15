@@ -3,25 +3,25 @@ import { GENDER_OPTIONS } from '@/features/auth/register/constants'
 import type { GenderKey } from '@/types/admin/dashboard'
 
 export const CHART_PALETTE = [
-  '#3889e6',
-  '#dc5c28',
-  '#229e6d',
-  '#d49217',
-  '#e05297',
-  '#8b5cf6',
-  '#06b6d4',
-  '#84cc16',
+  '#2563eb',
+  '#ea580c',
+  '#16a34a',
+  '#ca8a04',
+  '#db2777',
+  '#7c3aed',
+  '#0891b2',
+  '#65a30d',
   '#f97316',
-  '#14b8a6',
+  '#0d9488',
 ] as const
 
-export const MUTED_SLICE_COLOR = '#9a8083'
-export const REGISTERED_COLOR = '#e31b23'
-export const REMAINING_COLOR = '#3a0c10'
-export const DAILY_BAR_COLOR = '#ffffff'
+export const MUTED_SLICE_COLOR = '#9e8a8c'
+export const REGISTERED_COLOR = '#d8141c'
+export const REMAINING_COLOR = '#f4e6e7'
+export const DAILY_BAR_COLOR = '#d8141c'
 
-export const DASHBOARD_CARD_CLASS =
-  'rounded-lg border-2 border-white/25 bg-[#160204] ring-0 shadow-[4px_4px_0_#090102]'
+export const CHART_TOOLTIP_CLASS =
+  'rounded-none border-2 border-bg-base bg-bg-base text-white shadow-[4px_4px_0_var(--color-primary)] [&_.text-muted-foreground]:text-white/75 [&_.text-foreground]:text-white'
 
 export const GENDER_LABELS: Record<GenderKey, string> = Object.fromEntries(
   GENDER_OPTIONS.map((option) => [option.value, option.label]),
