@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { Anuphan, Noto_Sans_Thai, Space_Grotesk } from 'next/font/google'
 import './globals.css'
+import { Analytics } from '@vercel/analytics/next'
 import { Providers } from './providers'
 
 const notoSansThai = Noto_Sans_Thai({
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <body className="min-h-full flex flex-col">
         <Providers>{children}</Providers>
+        <Analytics />
       </body>
     </html>
   )
