@@ -10,7 +10,6 @@ import { toast } from 'sonner'
 import { ChoiceField, TextField, type ChoiceOption } from '@/components/form-fields'
 import {
   BottomSheet,
-  BottomSheetClose,
   BottomSheetContent,
   BottomSheetDescription,
   BottomSheetHeader,
@@ -174,15 +173,14 @@ export function EditProfileSheet({ profile, open, onOpenChange }: Props) {
           )}
 
           <div className="flex gap-3">
-            <BottomSheetClose asChild>
-              <button
-                type="button"
-                disabled={updateMe.isPending}
-                className="flex h-13 flex-[144] cursor-pointer items-center justify-center border-4 border-bg-base bg-white px-4 py-2 font-card text-lg leading-[1.2] font-semibold whitespace-nowrap text-bg-base shadow-[4px_4px_0_var(--color-bg-deep)] outline-offset-4 focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-60"
-              >
-                ยกเลิก
-              </button>
-            </BottomSheetClose>
+            <button
+              type="button"
+              disabled={updateMe.isPending}
+              onClick={() => handleOpenChange(false)}
+              className="flex h-13 flex-[144] cursor-pointer items-center justify-center border-4 border-bg-base bg-white px-4 py-2 font-card text-lg leading-[1.2] font-semibold whitespace-nowrap text-bg-base shadow-[4px_4px_0_var(--color-bg-deep)] outline-offset-4 focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-60"
+            >
+              ยกเลิก
+            </button>
 
             <div className="flex-[194] drop-shadow-[4px_4px_0_var(--color-bg-deep)]">
               <button

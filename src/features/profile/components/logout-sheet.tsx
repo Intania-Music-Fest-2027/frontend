@@ -5,7 +5,6 @@ import { toast } from 'sonner'
 
 import {
   BottomSheet,
-  BottomSheetClose,
   BottomSheetContent,
   BottomSheetDescription,
   BottomSheetHeader,
@@ -82,15 +81,14 @@ export function LogoutSheet({ profile, open, onOpenChange }: Props) {
               </button>
             </div>
 
-            <BottomSheetClose asChild>
-              <button
-                type="button"
-                disabled={logout.isPending}
-                className="flex h-13 w-full cursor-pointer items-center justify-center border-4 border-bg-base bg-white px-4 py-2 font-card text-lg leading-[1.2] font-semibold whitespace-nowrap text-bg-base shadow-[4px_4px_0_var(--color-bg-deep)] outline-offset-4 focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-60"
-              >
-                ยกเลิก
-              </button>
-            </BottomSheetClose>
+            <button
+              type="button"
+              disabled={logout.isPending}
+              onClick={() => handleOpenChange(false)}
+              className="flex h-13 w-full cursor-pointer items-center justify-center border-4 border-bg-base bg-white px-4 py-2 font-card text-lg leading-[1.2] font-semibold whitespace-nowrap text-bg-base shadow-[4px_4px_0_var(--color-bg-deep)] outline-offset-4 focus-visible:outline-2 focus-visible:outline-primary disabled:opacity-60"
+            >
+              ยกเลิก
+            </button>
           </div>
         </div>
       </BottomSheetContent>
