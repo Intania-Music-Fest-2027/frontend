@@ -1,3 +1,4 @@
+import { PageHeader } from '@/components/page-header'
 import type { GroupRank } from '@/types/rank'
 
 import { formatRank } from '../format'
@@ -14,16 +15,7 @@ type Props = {
 export function RankHeader({ myGroup }: Props) {
   return (
     <div className="sticky top-0 z-30 bg-primary pt-14">
-      <div className="flex items-center justify-between border-b-2 border-bg-base px-5 py-4">
-        <h1 className="font-card text-[32px] leading-[1.2] font-semibold text-white">อันดับกลุ่ม</h1>
-        <p className="flex font-display leading-[1.2] font-bold tracking-[0.04em] text-white">
-          <span
-            aria-hidden
-            className="w-2 bg-bg-base [clip-path:polygon(100%_0,100%_100%,0_100%)]"
-          />
-          <span className="flex h-11 items-center bg-bg-base p-3">GROUP RANK</span>
-        </p>
-      </div>
+      <PageHeader title="อันดับกลุ่ม" tag="GROUP RANK" />
       {myGroup && <MyGroupCard item={myGroup} />}
     </div>
   )
