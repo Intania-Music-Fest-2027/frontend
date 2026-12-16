@@ -248,7 +248,6 @@ Examples:
 
 ```text
 src/lib/api-client.ts
-src/lib/auth.ts
 src/lib/env.ts
 src/lib/database.ts
 ```

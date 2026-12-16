@@ -1,10 +1,8 @@
 'use client'
 
-import { useQuery } from '@tanstack/react-query'
 import Image from 'next/image'
 import { useState } from 'react'
 
-import { meQueryOptions } from '@/services/hooks/use-me'
 import type { Profile } from '@/types/auth'
 
 import { EditProfileSheet } from './edit-profile-sheet'
@@ -12,16 +10,12 @@ import { LogoutSheet } from './logout-sheet'
 import { ProfileCard } from './profile-card'
 
 type Props = {
-  /** Signed-in profile fetched on the server so the first paint has no loading flash. */
-  initialProfile: Profile
+  /** The signed-in profile from the session; it updates when the profile is edited. */
+  profile: Profile
 }
 
-/** Interactive profile view owning the live profile query plus the edit and logout sheets. */
-export function ProfileView({ initialProfile }: Props) {
-  const { data: profile = initialProfile } = useQuery({
-    ...meQueryOptions,
-    initialData: initialProfile,
-  })
+/** Interactive profile view owning the edit and logout sheets. */
+export function ProfileView({ profile }: Props) {
   const [editOpen, setEditOpen] = useState(false)
   const [logoutOpen, setLogoutOpen] = useState(false)
 

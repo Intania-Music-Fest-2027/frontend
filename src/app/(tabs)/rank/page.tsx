@@ -1,20 +1,16 @@
 import type { Metadata } from 'next'
 
-import { GroupRankView } from '@/features/rank/components/group-rank-view'
-import { getSignedInUser } from '@/lib/signed-in-user'
+import { SessionGroupRankView } from '@/features/rank/components/session-group-rank-view'
 
 export const metadata: Metadata = {
   title: 'อันดับกลุ่ม | Intania Music Fest 2027',
 }
 
-// Wrapped in Suspense by loading.tsx (Cache Components) because it reads the session cookie.
-export default async function RankPage() {
-  const user = await getSignedInUser()
-
+export default function RankPage() {
   return (
     <main className="flex flex-1 justify-center bg-primary">
       <div className="w-full max-w-[430px] pb-28">
-        <GroupRankView myGroup={user?.engGroup ?? null} />
+        <SessionGroupRankView />
       </div>
     </main>
   )
