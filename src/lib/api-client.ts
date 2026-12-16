@@ -79,6 +79,10 @@ async function fetchApi<T>(url: string, options: RequestOptions = {}): Promise<T
     throw body as ApiFailure
   }
 
+  if (response.status === 204 || response.headers.get('content-length') === '0') {
+    return undefined as T
+  }
+
   return response.json()
 }
 

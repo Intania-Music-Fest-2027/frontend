@@ -1,6 +1,3 @@
-import { clsx, type ClassValue } from 'clsx'
-import { twMerge } from 'tailwind-merge'
-
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs))
-}
+// Merges Tailwind classes (clsx + tailwind-merge). Comes from shadcn's `cn` package;
+// shadcn components import it from 'cn' directly, app code imports it from here.
+export { cn } from 'cn'
