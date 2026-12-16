@@ -6,7 +6,5 @@ import { getSignedInUser } from '@/lib/signed-in-user'
 // Wrapped in Suspense by loading.tsx (Cache Components) because it reads the session cookie.
 export default async function HomePage() {
   const user = await getSignedInUser()
-
-  // TODO: pass the user's points once the backend has an API for them.
-  return user ? <MemberHome user={user} points={null} /> : <GuestHome />
+  return user ? <MemberHome user={user} /> : <GuestHome />
 }
