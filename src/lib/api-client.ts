@@ -24,6 +24,9 @@ function buildUrlWithParams(url: string, params?: RequestOptions['params']): str
   return `${url}?${queryString}`
 }
 
+// Only auth cookies read by backend SessionMiddleware; avoid leaking unrelated frontend cookies.
+const FORWARDED_COOKIES = ['imf_session', 'imf_signup'] as const
+
 export async function getServerCookies(): Promise<string> {
   // True if client, False if server
   if (typeof window !== 'undefined') return ''
@@ -33,11 +36,13 @@ export async function getServerCookies(): Promise<string> {
     const { cookies } = await import('next/headers')
     const cookieStore = await cookies()
 
-    return cookieStore
-      .getAll()
-      .map((c) => `${c.name}=${c.value}`)
-      .join('; ')
+    return FORWARDED_COOKIES.flatMap((name) => {
+      const cookie = cookieStore.get(name)
+      return cookie?.value ? [`${name}=${cookie.value}`] : []
+    }).join('; ')
   } catch (error) {
+    const { unstable_rethrow } = await import('next/navigation')
+    unstable_rethrow(error)
     console.error('Failed to access cookies:', error)
     return ''
   }
