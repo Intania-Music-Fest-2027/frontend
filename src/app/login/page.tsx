@@ -32,7 +32,7 @@ export default function LoginPage({ searchParams }: PageProps<'/login'>) {
               <div className="flex flex-1 flex-col gap-2">
                 <div className="flex flex-col gap-1">
                   <p className="font-medium">Early Bird สำหรับวิศวะ</p>
-                  <p className="text-sm">18-21 ธ.ค. 2569</p>
+                  <p className="text-sm">18-19 ธ.ค. 2569</p>
                 </div>
                 <hr className="border-black" />
                 <p className="flex items-center gap-2 text-sm font-medium">

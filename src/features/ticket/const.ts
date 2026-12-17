@@ -8,11 +8,11 @@ export type TicketMilestone = {
 }
 
 export const TICKET_SCHEDULE: readonly TicketMilestone[] = [
-  {
-    date: '11 ม.ค. 2570',
-    title: 'เปิดให้รับบัตรอาหาร',
-    description: 'แสดง QR ให้ทีมงานแสกน',
-  },
+  // {
+  //   date: '11 ม.ค. 2570',
+  //   title: 'เปิดให้รับบัตรอาหาร',
+  //   description: 'แสดง QR ให้ทีมงานแสกน',
+  // },
   {
     date: '28 ม.ค. 2570',
     title: 'เปิดให้แสกนเข้างาน',
