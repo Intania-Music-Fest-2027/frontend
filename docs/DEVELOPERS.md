@@ -335,21 +335,18 @@ For Next.js App Router projects, prefer the defaults and patterns below.
 ### Prefer Server Components For Pages
 
 `page.tsx` and `layout.tsx` are Server Components by default. Keep them
-server-side for data loading, auth checks, redirects, metadata, and composition.
+server-side for public data loading, metadata, and composition. Don't check
+who is signed in on the server: see [Read The Session In The Browser](#read-the-session-in-the-browser).
 
 Example:
 
 ```tsx
-import { redirect } from 'next/navigation'
-
-export default async function Page() {
-  const user = await getCurrentUser()
-
-  if (!user) {
-    redirect('/login')
-  }
-
-  return <main>{/* server-rendered route UI */}</main>
+export default function Page() {
+  return (
+    <main>
+      <SessionProfile />
+    </main>
+  )
 }
 ```
 
@@ -364,6 +361,48 @@ Use `'use client'` only for components that need client behavior:
 - Client stores
 
 Keep the client boundary as small as practical.
+
+### Read The Session In The Browser
+
+The `imf_session` cookie belongs to the API host, so the Next.js server never
+receives it. Server code can't tell who is signed in, and a server fetch that
+needs the cookie gets `401`.
+
+To show anything that depends on the signed-in user, use `useSession()` from
+`src/services/hooks/use-session.ts` in a Client Component, and handle all four
+states:
+
+```tsx
+'use client'
+
+export function SessionProfile() {
+  const session = useSession()
+
+  if (session.status === 'loading') return <ProfileSkeleton />
+  if (session.status === 'error') return <SessionError onRetry={session.retry} />
+  if (session.status === 'authenticated') return <ProfileView user={session.user} />
+  return <GuestProfile />
+}
+```
+
+- `loading`: show the page's existing skeleton or `loading.tsx` UI, not the
+  guest UI. Showing the guest UI first makes the page flash.
+- `error`: `/v1/me` failed (network error or `5xx`). Show `SessionError`, which
+  has a retry button. Don't treat it as signed out.
+- `unauthenticated`: `/v1/me` returned `401`.
+
+Examples: `SessionHome`, `SessionProfile`, `SessionGroupRankView`, and
+`SessionTabBar`.
+
+Follow these rules:
+
+- **Pages that need a signed-in user:** wrap them in a client guard, like
+  `AdminGuard`. The guard only hides UI: the backend enforces `401` and `403`.
+- **User data:** fetch it in the browser with React Query through
+  `src/services/api`. The API client sends the cookie. Server prefetches of
+  user data get no data.
+- **Logout:** `useLogout()` removes every query except `["me"]`, which it sets
+  to `null`. You don't need to clear your own queries.
 
 ### Centralize API Access
 
