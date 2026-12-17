@@ -25,7 +25,7 @@ export default function AdminPage() {
             <span className="h-0.5 flex-1 bg-bg-base" aria-hidden="true" />
           </div>
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {ADMIN_PORTAL_ITEMS.map((item) => {
               const Icon = item.icon
 

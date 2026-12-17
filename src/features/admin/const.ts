@@ -1,4 +1,4 @@
-import { BarChart3, Settings } from 'lucide-react'
+import { BarChart3, Settings, Star } from 'lucide-react'
 
 export const ADMIN_CARD_WRAPPER_CLASS = 'drop-shadow-[4px_4px_0_var(--color-brand-red-dark)]'
 
@@ -15,6 +15,13 @@ export const ADMIN_PORTAL_ITEMS = [
     title: 'แดชบอร์ด',
     description: 'ยอดลงทะเบียน สัดส่วนผู้สมัคร และกราฟรายวัน',
     icon: BarChart3,
+  },
+  {
+    href: '/admin/point-settings',
+    tag: 'POINT SETTINGS',
+    title: 'ตั้งค่า Point',
+    description: 'ตั้งค่าแต้ม Invitation Code และดูอันดับผู้ชวนเพื่อน',
+    icon: Star,
   },
   {
     href: '/admin/settings',
