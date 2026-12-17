@@ -1,6 +1,7 @@
-import { useMutation, useQuery } from '@tanstack/react-query'
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { getSignupPrefill, signup } from '@/services/api/signup'
+import { meQueryOptions } from '@/services/hooks/use-me'
 
 export function useSignupPrefill() {
   return useQuery({
@@ -12,5 +13,13 @@ export function useSignupPrefill() {
 }
 
 export function useSignup() {
-  return useMutation({ mutationFn: signup })
+  const queryClient = useQueryClient()
+
+  return useMutation({
+    mutationFn: signup,
+    onSuccess: () => {
+      // Drop the cached "signed out" answer so the home page asks again.
+      queryClient.removeQueries({ queryKey: meQueryOptions.queryKey })
+    },
+  })
 }

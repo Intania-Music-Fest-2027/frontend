@@ -1,11 +1,9 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { redirect } from 'next/navigation'
 
 import { PageHeader } from '@/components/page-header'
 import { VinylRecord } from '@/components/vinyl-record'
-import { ProfileView } from '@/features/profile/components/profile-view'
-import { getSignedInUser } from '@/lib/signed-in-user'
+import { SessionProfile } from '@/features/profile/components/session-profile'
 
 export const metadata: Metadata = {
   title: 'Profile',
@@ -13,15 +11,8 @@ export const metadata: Metadata = {
 
 /**
  * Figma "F-06 / Profile": signed-in user's details with edit and logout bottom sheets.
- * Wrapped in Suspense by loading.tsx (Cache Components) because it reads the session cookie.
  */
-export default async function ProfilePage() {
-  const user = await getSignedInUser()
-
-  if (!user) {
-    redirect('/login')
-  }
-
+export default function ProfilePage() {
   return (
     <main className="relative flex flex-1 flex-col overflow-hidden bg-primary">
       <Image
@@ -37,7 +28,7 @@ export default async function ProfilePage() {
 
       <div className="relative mx-auto w-full max-w-[430px] pt-14 pb-28">
         <PageHeader title="โปรไฟล์" tag="PROFILE" />
-        <ProfileView initialProfile={user} />
+        <SessionProfile />
       </div>
     </main>
   )

@@ -7,7 +7,6 @@ import {
   AdminSettingsSkeleton,
   AdminSettingsView,
 } from '@/features/admin/settings/components/admin-settings-view'
-import { requireAdmin } from '@/lib/authorization'
 import { adminSettingsQueryOptions } from '@/services/hooks/use-admin'
 
 export const metadata: Metadata = {
@@ -25,9 +24,7 @@ async function AdminSettingsContent() {
   )
 }
 
-export default async function AdminSettingsPage() {
-  await requireAdmin()
-
+export default function AdminSettingsPage() {
   return (
     <div className="flex flex-col gap-8">
       <AdminPageHeader backHref="/admin" backLabel="กลับไปหน้า Admin Portal" title="Admin Settings" />

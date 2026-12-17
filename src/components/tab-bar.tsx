@@ -8,11 +8,17 @@ import { cn } from '@/utils/cn'
 
 export type Tab = 'home' | 'rank' | 'ticket' | 'contact' | 'profile' | 'login'
 
+/** Signed in, guest, or not known yet (loading, or /v1/me failed). */
+export type TabBarSession = 'signed-in' | 'guest' | 'unknown'
+
 type Props = {
   /** The tab of the current page, drawn in the active color. */
   active?: Tab
-  /** Guests get "เข้าสู่ระบบ" instead of "โปรไฟล์", and a lock on the ticket. */
-  signedIn: boolean
+  /**
+   * Guests get "เข้าสู่ระบบ" instead of "โปรไฟล์", and a lock on the ticket. While unknown,
+   * the last tab is a blank placeholder and the lock is hidden.
+   */
+  session: TabBarSession
   /** Called immediately when a tab starts client-side navigation. */
   onSelect?: (tab: Tab) => void
 }
@@ -33,7 +39,7 @@ function activeTabFor(pathname: string): Tab | undefined {
  * Bottom navigation from the Figma redesign ("Tab Bar/Guest" and "Tab Bar/Early").
  * Mounted in the shared `(tabs)` layout so it stays visible across tab switches.
  */
-export function TabBar({ signedIn }: { signedIn: boolean }) {
+export function TabBar({ session }: { session: TabBarSession }) {
   const pathname = usePathname()
   const routeTab = activeTabFor(pathname)
   // Optimistically highlight the clicked tab until `pathname` catches up; storing `from`
@@ -44,7 +50,7 @@ export function TabBar({ signedIn }: { signedIn: boolean }) {
   return (
     <TabBarView
       active={active}
-      signedIn={signedIn}
+      session={session}
       onSelect={(tab) => setPending(tab === routeTab ? null : { from: pathname, tab })}
     />
   )
@@ -54,17 +60,18 @@ export function TabBar({ signedIn }: { signedIn: boolean }) {
  * Stateless presentation of the bottom navigation (also safe as a Suspense fallback
  * because it does not read router hooks). Fixed to the bottom: pages leave pb-28 free.
  */
-export function TabBarView({ active, signedIn, onSelect }: Props) {
+export function TabBarView({ active, session, onSelect }: Props) {
   const left: Item[] = [
     { tab: 'home', href: '/', label: 'Home', icon: <HomeIcon /> },
     { tab: 'rank', href: '/rank', label: 'อันดับกลุ่ม', icon: <UsersIcon /> },
   ]
-  const right: Item[] = [
-    { tab: 'contact', href: '/contact', label: 'ติดตาม', icon: <BellIcon /> },
-    signedIn
+  const last: Item | null =
+    session === 'signed-in'
       ? { tab: 'profile', href: '/profile', label: 'โปรไฟล์', icon: <UserIcon /> }
-      : { tab: 'login', href: '/login', label: 'เข้าสู่ระบบ', icon: <LoginIcon /> },
-  ]
+      : session === 'guest'
+        ? { tab: 'login', href: '/login', label: 'เข้าสู่ระบบ', icon: <LoginIcon /> }
+        : null
+  const right: Item[] = [{ tab: 'contact', href: '/contact', label: 'ติดตาม', icon: <BellIcon /> }]
 
   return (
     <nav
@@ -85,7 +92,7 @@ export function TabBarView({ active, signedIn, onSelect }: Props) {
         >
           <span className="relative flex size-14 shrink-0 items-center justify-center rounded-full border-5 border-bg-tabbar bg-primary min-[360px]:size-16">
             <TicketIcon />
-            {!signedIn && (
+            {session === 'guest' && (
               <span className="absolute -right-[5px] -bottom-[5px] flex size-6 items-center justify-center rounded-full border-2 border-bg-tabbar bg-white">
                 <LockIcon />
               </span>
@@ -97,6 +104,11 @@ export function TabBarView({ active, signedIn, onSelect }: Props) {
         {right.map((item) => (
           <TabLink key={item.tab} item={item} active={item.tab === active} onSelect={onSelect} />
         ))}
+        {last ? (
+          <TabLink item={last} active={last.tab === active} onSelect={onSelect} />
+        ) : (
+          <div aria-hidden className="min-w-0" />
+        )}
       </div>
     </nav>
   )

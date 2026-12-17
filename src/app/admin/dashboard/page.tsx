@@ -7,7 +7,6 @@ import {
   AdminDashboardSkeleton,
   AdminDashboardView,
 } from '@/features/admin/dashboard/components/admin-dashboard-view'
-import { requireAdmin } from '@/lib/authorization'
 import { adminDashboardQueryOptions } from '@/services/hooks/use-admin'
 
 export const metadata: Metadata = {
@@ -25,9 +24,7 @@ async function AdminDashboardContent() {
   )
 }
 
-export default async function AdminDashboardPage() {
-  await requireAdmin()
-
+export default function AdminDashboardPage() {
   return (
     <div className="flex flex-col gap-8">
       <AdminPageHeader
