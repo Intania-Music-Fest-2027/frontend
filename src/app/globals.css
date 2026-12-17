@@ -52,10 +52,14 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* Colors named after the Figma variables (brand/red-dark, bg/base, ...) of the redesign. */
+/*
+ * Colors named after the Figma variables (brand/red-dark, bg/base, ...) of the redesign.
+ * The three reds (--primary, red-dark, red-ink) follow the designer's update of 2026-12-17:
+ * #d83730, #6e1b18, #a12d2a. Some Figma variables may still show the old values.
+ */
 @theme {
-  --color-brand-red-dark: #8e0a10;
-  --color-brand-red-ink: #c8102e;
+  --color-brand-red-dark: #6e1b18;
+  --color-brand-red-ink: #a12d2a;
   --color-bg-base: #1a0305;
   --color-bg-deep: #0b0102;
   --color-surface-pink: #f4e6e7;
@@ -96,7 +100,7 @@
   --card-foreground: #ffffff;
   --popover: #231213;
   --popover-foreground: #ffffff;
-  --primary: #d8141c;
+  --primary: #d83730;
   --primary-foreground: #ffffff;
   --secondary: #ffffff;
   --secondary-foreground: #0e0102;
@@ -107,8 +111,8 @@
   --destructive: #ff5a60;
   --border: rgb(255 255 255 / 10%);
   --input: rgb(255 255 255 / 15%);
-  --ring: #d8141c;
-  --chart-1: #d8141c;
+  --ring: #d83730;
+  --chart-1: #d83730;
   --chart-2: #ff8a8f;
   --chart-3: #ac2d2e;
   --chart-4: #760f15;
@@ -116,12 +120,12 @@
   --radius: 0.75rem;
   --sidebar: #231213;
   --sidebar-foreground: #ffffff;
-  --sidebar-primary: #d8141c;
+  --sidebar-primary: #d83730;
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: #3a2223;
   --sidebar-accent-foreground: #ffffff;
   --sidebar-border: rgb(255 255 255 / 10%);
-  --sidebar-ring: #d8141c;
+  --sidebar-ring: #d83730;
 }
 
 @layer base {
