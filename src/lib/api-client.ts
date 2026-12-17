@@ -1,5 +1,7 @@
-import { ApiFailure } from '@/types/api-response' // React Query will resolve the throw.
+import { isApiFailure, type ApiFailure } from '@/types/api-response' // React Query will resolve the throw.
 import { env } from './env'
+
+const DEFAULT_TIMEOUT_MS = 10_000
 
 type RequestOptions = {
   method?: string
@@ -9,6 +11,8 @@ type RequestOptions = {
   params?: Record<string, string | number | boolean | undefined | null>
   cache?: RequestCache
   next?: NextFetchRequestConfig
+  signal?: AbortSignal
+  timeoutMs?: number
 }
 
 function buildUrlWithParams(url: string, params?: RequestOptions['params']): string {
@@ -20,8 +24,21 @@ function buildUrlWithParams(url: string, params?: RequestOptions['params']): str
 
   if (Object.keys(filteredParams).length === 0) return url
   const queryString = new URLSearchParams(filteredParams as Record<string, string>).toString()
+  const separator = url.includes('?') ? '&' : '?'
 
-  return `${url}?${queryString}`
+  return `${url}${separator}${queryString}`
+}
+
+function createRequestSignal(
+  signal: AbortSignal | undefined,
+  timeoutMs: number,
+): AbortSignal | undefined {
+  if (typeof AbortSignal === 'undefined' || typeof AbortSignal.timeout !== 'function') {
+    return signal
+  }
+  const timeoutSignal = AbortSignal.timeout(timeoutMs)
+  if (!signal) return timeoutSignal
+  return typeof AbortSignal.any === 'function' ? AbortSignal.any([signal, timeoutSignal]) : signal
 }
 
 // Only auth cookies read by backend SessionMiddleware; avoid leaking unrelated frontend cookies.
@@ -49,7 +66,17 @@ export async function getServerCookies(): Promise<string> {
 }
 
 async function fetchApi<T>(url: string, options: RequestOptions = {}): Promise<T> {
-  const { method = 'GET', headers = {}, body, cookie, params, cache = 'no-store', next } = options
+  const {
+    method = 'GET',
+    headers = {},
+    body,
+    cookie,
+    params,
+    cache = 'no-store',
+    next,
+    signal,
+    timeoutMs = DEFAULT_TIMEOUT_MS,
+  } = options
 
   // Get cookies from the request when running on server
   let cookieHeader = cookie
@@ -77,18 +104,32 @@ async function fetchApi<T>(url: string, options: RequestOptions = {}): Promise<T
     credentials: 'include',
     cache,
     next,
+    signal: createRequestSignal(signal, timeoutMs),
   })
 
   if (!response.ok) {
-    const body = await response.json()
-    throw body as ApiFailure
+    let parsed: unknown
+    try {
+      parsed = await response.json()
+    } catch {
+      parsed = null
+    }
+    if (isApiFailure(parsed)) {
+      throw { status: response.status, ...parsed }
+    }
+    throw {
+      status: response.status,
+      code: response.status === 401 ? 'UNAUTHORIZED' : `HTTP_${response.status}`,
+      detail: response.statusText || 'Request failed',
+    } satisfies ApiFailure
   }
 
   if (response.status === 204 || response.headers.get('content-length') === '0') {
     return undefined as T
   }
 
-  return response.json()
+  const text = await response.text()
+  return text ? (JSON.parse(text) as T) : (undefined as T)
 }
 
 export const api = {
