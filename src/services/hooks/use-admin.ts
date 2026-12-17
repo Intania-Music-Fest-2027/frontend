@@ -1,7 +1,9 @@
 import { queryOptions, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
 import { getAdminDashboard } from '@/services/api/admin/dashboard'
+import { getAdminInviterRank } from '@/services/api/admin/invite'
 import { getAdminSettings, getSettings, updateAdminSettings } from '@/services/api/admin/settings'
+import type { InviterRankParams } from '@/types/admin/invite'
 
 // === Admin dashboard === //
 
@@ -48,4 +50,17 @@ export const useUpdateAdminSettings = () => {
       queryClient.invalidateQueries({ queryKey: settingsQueryOptions.queryKey })
     },
   })
+}
+
+// === Admin invite rank === //
+
+export const adminInviterRankQueryOptions = (params?: InviterRankParams) =>
+  queryOptions({
+    queryKey: ['admin-invite-rank', { limit: params?.limit, offset: params?.offset }] as const,
+    queryFn: () => getAdminInviterRank(params),
+    retry: false,
+  })
+
+export const useAdminInviterRank = (params?: InviterRankParams) => {
+  return useQuery(adminInviterRankQueryOptions(params))
 }

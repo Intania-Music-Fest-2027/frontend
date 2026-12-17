@@ -8,11 +8,17 @@ import { cn } from '@/utils/cn'
 
 export type Tab = 'home' | 'rank' | 'ticket' | 'contact' | 'profile' | 'login'
 
+/** Signed in, guest, or not known yet (loading, or /v1/me failed). */
+export type TabBarSession = 'signed-in' | 'guest' | 'unknown'
+
 type Props = {
   /** The tab of the current page, drawn in the active color. */
   active?: Tab
-  /** Guests get "เข้าสู่ระบบ" instead of "โปรไฟล์", and a lock on the ticket. */
-  signedIn: boolean
+  /**
+   * Guests get "เข้าสู่ระบบ" instead of "โปรไฟล์", and a lock on the ticket. While unknown,
+   * the last tab is a blank placeholder and the lock is hidden.
+   */
+  session: TabBarSession
   /** Called immediately when a tab starts client-side navigation. */
   onSelect?: (tab: Tab) => void
 }
@@ -20,7 +26,7 @@ type Props = {
 type Item = { tab: Tab; href: string; label: string; icon: React.ReactNode }
 
 function activeTabFor(pathname: string): Tab | undefined {
-  if (pathname === '/') return 'home'
+  if (pathname === '/' || pathname === '/points' || pathname.startsWith('/points/')) return 'home'
   if (pathname === '/rank' || pathname.startsWith('/rank/')) return 'rank'
   if (pathname === '/ticket' || pathname.startsWith('/ticket/')) return 'ticket'
   if (pathname === '/contact' || pathname.startsWith('/contact/')) return 'contact'
@@ -33,7 +39,7 @@ function activeTabFor(pathname: string): Tab | undefined {
  * Bottom navigation from the Figma redesign ("Tab Bar/Guest" and "Tab Bar/Early").
  * Mounted in the shared `(tabs)` layout so it stays visible across tab switches.
  */
-export function TabBar({ signedIn }: { signedIn: boolean }) {
+export function TabBar({ session }: { session: TabBarSession }) {
   const pathname = usePathname()
   const routeTab = activeTabFor(pathname)
   // Optimistically highlight the clicked tab until `pathname` catches up; storing `from`
@@ -44,7 +50,7 @@ export function TabBar({ signedIn }: { signedIn: boolean }) {
   return (
     <TabBarView
       active={active}
-      signedIn={signedIn}
+      session={session}
       onSelect={(tab) => setPending(tab === routeTab ? null : { from: pathname, tab })}
     />
   )
@@ -54,29 +60,26 @@ export function TabBar({ signedIn }: { signedIn: boolean }) {
  * Stateless presentation of the bottom navigation (also safe as a Suspense fallback
  * because it does not read router hooks). Fixed to the bottom: pages leave pb-28 free.
  */
-export function TabBarView({ active, signedIn, onSelect }: Props) {
+export function TabBarView({ active, session, onSelect }: Props) {
   const left: Item[] = [
     { tab: 'home', href: '/', label: 'Home', icon: <HomeIcon /> },
     { tab: 'rank', href: '/rank', label: 'อันดับกลุ่ม', icon: <UsersIcon /> },
   ]
-  const right: Item[] = [
-    { tab: 'contact', href: '/contact', label: 'ติดตาม', icon: <BellIcon /> },
-    signedIn
+  const last: Item | null =
+    session === 'signed-in'
       ? { tab: 'profile', href: '/profile', label: 'โปรไฟล์', icon: <UserIcon /> }
-      : { tab: 'login', href: '/login', label: 'เข้าสู่ระบบ', icon: <LoginIcon /> },
-  ]
+      : session === 'guest'
+        ? { tab: 'login', href: '/login', label: 'เข้าสู่ระบบ', icon: <LoginIcon /> }
+        : null
+  const right: Item[] = [{ tab: 'contact', href: '/contact', label: 'ติดตาม', icon: <BellIcon /> }]
 
   return (
     <nav
       aria-label="เมนูหลัก"
       className="fixed inset-x-0 bottom-0 z-40 border-t border-white/12 bg-bg-tabbar pb-[max(1.5rem,env(safe-area-inset-bottom))]"
     >
-      <div className="relative mx-auto flex h-16 max-w-[430px] justify-between px-1.5">
+      <div className="mx-auto grid h-16 max-w-[430px] grid-cols-5 px-1 min-[390px]:px-1.5">
         {left.map((item) => (
-          <TabLink key={item.tab} item={item} active={item.tab === active} onSelect={onSelect} />
-        ))}
-        <div className="w-18 shrink-0" />
-        {right.map((item) => (
           <TabLink key={item.tab} item={item} active={item.tab === active} onSelect={onSelect} />
         ))}
 
@@ -85,18 +88,27 @@ export function TabBarView({ active, signedIn, onSelect }: Props) {
           href="/ticket"
           aria-current={active === 'ticket' ? 'page' : undefined}
           onNavigate={() => onSelect?.('ticket')}
-          className="absolute -top-[27px] left-1/2 flex w-20 -translate-x-1/2 flex-col items-center gap-1 text-[11.5px] font-semibold text-white"
+          className="-mt-[22px] flex min-w-0 flex-col items-center gap-1 text-[10px] font-semibold whitespace-nowrap text-white outline-offset-2 focus-visible:outline-2 focus-visible:outline-white min-[360px]:-mt-[27px] min-[360px]:text-[11.5px]"
         >
-          <span className="relative flex size-16 items-center justify-center rounded-full border-5 border-bg-tabbar bg-primary">
+          <span className="relative flex size-14 shrink-0 items-center justify-center rounded-full border-5 border-bg-tabbar bg-primary min-[360px]:size-16">
             <TicketIcon />
-            {!signedIn && (
-              <span className="absolute top-[35px] left-[35px] flex size-6 items-center justify-center rounded-full border-2 border-bg-tabbar bg-white">
+            {session === 'guest' && (
+              <span className="absolute -right-[5px] -bottom-[5px] flex size-6 items-center justify-center rounded-full border-2 border-bg-tabbar bg-white">
                 <LockIcon />
               </span>
             )}
           </span>
           บัตรเข้างาน
         </Link>
+
+        {right.map((item) => (
+          <TabLink key={item.tab} item={item} active={item.tab === active} onSelect={onSelect} />
+        ))}
+        {last ? (
+          <TabLink item={last} active={last.tab === active} onSelect={onSelect} />
+        ) : (
+          <div aria-hidden className="min-w-0" />
+        )}
       </div>
     </nav>
   )
@@ -117,7 +129,7 @@ function TabLink({
       aria-current={active ? 'page' : undefined}
       onNavigate={() => onSelect?.(item.tab)}
       className={cn(
-        'flex w-18 shrink-0 flex-col items-center gap-[3px] pt-3 text-[11.5px] font-medium text-text-muted',
+        'flex min-w-0 flex-col items-center gap-[3px] pt-3 text-[10px] font-medium whitespace-nowrap text-text-muted outline-offset-[-2px] focus-visible:outline-2 focus-visible:outline-white min-[360px]:text-[11.5px]',
         active && 'font-bold text-brand-active',
       )}
     >

@@ -9,14 +9,14 @@ import { GoogleLoginButton } from '@/features/auth/components/google-login-butto
 import { LoginError } from '@/features/auth/components/login-error'
 
 export const metadata: Metadata = {
-  title: 'เข้าสู่ระบบ | Intania Music Fest 2027',
+  title: 'Login',
 }
 
 // Figma "F-02 / Login — P1 Early Bird". Only the Early Bird round (Engineering students) is open,
 // so its details are fixed here; later rounds will need their own content.
 export default function LoginPage({ searchParams }: PageProps<'/login'>) {
   return (
-    <main className="flex flex-1 justify-center overflow-hidden bg-[linear-gradient(to_bottom,var(--color-brand-red-dark),var(--color-primary))]">
+    <main className="flex flex-1 justify-center overflow-hidden bg-page">
       <div className="relative flex w-full max-w-[430px] flex-col gap-16 pt-20 pb-12">
         <VinylRecord className="absolute top-[-193px] left-full h-[388px] w-[390px] -translate-x-1/2" />
 
@@ -32,7 +32,7 @@ export default function LoginPage({ searchParams }: PageProps<'/login'>) {
               <div className="flex flex-1 flex-col gap-2">
                 <div className="flex flex-col gap-1">
                   <p className="font-medium">Early Bird สำหรับวิศวะ</p>
-                  <p className="text-sm">19-21 ธ.ค. 2569</p>
+                  <p className="text-sm">18-19 ธ.ค. 2569</p>
                 </div>
                 <hr className="border-black" />
                 <p className="flex items-center gap-2 text-sm font-medium">

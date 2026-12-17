@@ -4,6 +4,7 @@ import { Pie, PieChart } from 'recharts'
 
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart'
 import { AdminCard } from '@/features/admin/components/admin-card'
+import { ADMIN_DASHED_DIVIDER_CLASS } from '@/features/admin/const'
 import { cn } from '@/utils/cn'
 
 import {
@@ -82,11 +83,16 @@ export const TargetRegisterProgressCircle = ({
       className={cn('h-full', className)}
       contentClassName="flex h-full flex-col gap-5 p-5"
     >
-      <div className="flex flex-col gap-2">
-        <h2 className="text-lg font-semibold tracking-[-0.01em] text-black">
-          เป้าหมาย {safeTarget.toLocaleString()} คน
-        </h2>
-        <div className="h-[2px] w-full bg-bg-base" aria-hidden="true" />
+      <div className="flex flex-col gap-3">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="font-card text-lg leading-[1.2] font-semibold text-bg-base">
+            เป้าหมาย {safeTarget.toLocaleString()} คน
+          </h2>
+          <span className="bg-bg-base px-2 py-1 font-display text-xs leading-[1.2] font-bold tracking-[0.06em] text-white">
+            TARGET
+          </span>
+        </div>
+        <hr className={ADMIN_DASHED_DIVIDER_CLASS} />
       </div>
 
       <div className="flex flex-1 flex-col justify-between gap-5">
@@ -112,9 +118,9 @@ export const TargetRegisterProgressCircle = ({
                               className="size-2.5 shrink-0"
                               style={{ backgroundColor: indicatorColor }}
                             />
-                            <span className="text-white/80">{name}</span>
+                            <span className="text-text-secondary">{name}</span>
                           </div>
-                          <span className="font-mono font-semibold tabular-nums text-white">
+                          <span className="font-display font-bold tabular-nums text-white">
                             {actualCount.toLocaleString()}
                           </span>
                         </div>
@@ -134,16 +140,16 @@ export const TargetRegisterProgressCircle = ({
                 startAngle={90}
                 endAngle={-270}
                 stroke="#ffffff"
-                strokeWidth={1.5}
+                strokeWidth={2}
               />
             </PieChart>
           </ChartContainer>
 
           <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center text-center">
-            <span className="text-2xl font-semibold tabular-nums text-bg-base">
+            <span className="font-display text-3xl leading-[1.1] font-bold tracking-[-0.02em] tabular-nums text-bg-base">
               {registeredPct}
             </span>
-            <span className="mt-0.5 text-xs tabular-nums text-bg-base/70">
+            <span className="mt-1 font-display text-xs font-medium tabular-nums text-brand-red-dark">
               {safeTotal.toLocaleString()} / {safeTarget.toLocaleString()}
             </span>
           </div>
@@ -157,11 +163,11 @@ export const TargetRegisterProgressCircle = ({
                 style={{ backgroundColor: item.color }}
                 aria-hidden="true"
               />
-              <span className="truncate font-medium text-bg-base/80">{item.label}</span>
-              <span className="ml-auto font-semibold tabular-nums text-bg-base">
+              <span className="truncate font-medium text-bg-base">{item.label}</span>
+              <span className="ml-auto font-display text-sm font-bold tabular-nums text-bg-base">
                 {item.count.toLocaleString()}
               </span>
-              <span className="w-12 shrink-0 text-right tabular-nums text-bg-base/65">
+              <span className="w-13 shrink-0 text-right font-display font-medium tabular-nums text-brand-red-dark">
                 {item.percent}
               </span>
             </li>

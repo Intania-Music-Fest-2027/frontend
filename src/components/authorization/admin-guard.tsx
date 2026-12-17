@@ -1,13 +1,32 @@
-import { redirect } from 'next/navigation'
+'use client'
 
-import { getUserFromCookie } from '@/lib/auth'
+import { useRouter } from 'next/navigation'
+import { useEffect } from 'react'
 
-export async function AdminGuard({ children }: { children: React.ReactNode }) {
-  const user = await getUserFromCookie()
+import { SessionError } from '@/components/session-error'
+import { AdminPortalSkeleton } from '@/features/admin/components/admin-portal-skeleton'
+import { useSession } from '@/services/hooks/use-session'
 
-  if (!user || user.role !== 'admin') {
-    redirect('/login')
-  }
+export interface AdminGuardProps {
+  children: React.ReactNode
+  /** Shown while the session is loading or redirecting; defaults to the portal skeleton. */
+  fallback?: React.ReactNode
+}
 
-  return <>{children}</>
+/** Redirects non-admins to /login. UI only: the backend enforces 401 and 403 on /v1/admin. */
+export function AdminGuard({ children, fallback = <AdminPortalSkeleton /> }: AdminGuardProps) {
+  const router = useRouter()
+  const session = useSession()
+  const isAdmin = session.status === 'authenticated' && session.user.role === 'admin'
+  const isDenied =
+    session.status === 'unauthenticated' ||
+    (session.status === 'authenticated' && session.user.role !== 'admin')
+
+  useEffect(() => {
+    if (isDenied) router.replace('/login')
+  }, [isDenied, router])
+
+  if (isAdmin) return <>{children}</>
+  if (session.status === 'error') return <SessionError onRetry={session.retry} />
+  return <>{fallback}</>
 }

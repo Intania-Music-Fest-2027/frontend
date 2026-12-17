@@ -35,15 +35,15 @@ export function AdminDashboardView() {
   return (
     <div className="flex flex-col gap-5">
       <section aria-label="สรุปยอดลงทะเบียน" className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-        <NumberBox label="ลงทะเบียนทั้งหมด" value={data.total} />
-        <NumberBox label="มาจากเพื่อนชวน" value={data.invited} />
+        <NumberBox tag="TOTAL REGISTERED" label="ลงทะเบียนทั้งหมด" value={data.total} />
+        <NumberBox tag="FROM INVITES" label="มาจากเพื่อนชวน" value={data.invited} />
       </section>
 
       <section aria-label="สัดส่วนผู้ลงทะเบียน" className="grid grid-cols-1 gap-5 md:grid-cols-2">
         <TargetRegisterProgressCircle total={data.total} target={data.target} />
-        <StatsPieChart title="เพศ" items={genderItems} />
-        <StatsPieChart title="ชั้นปี" items={yearItems} />
-        <StatsPieChart title="คณะ" items={facultyItems} />
+        <StatsPieChart title="เพศ" tag="GENDER" items={genderItems} />
+        <StatsPieChart title="ชั้นปี" tag="YEAR" items={yearItems} />
+        <StatsPieChart title="คณะ" tag="FACULTY" items={facultyItems} />
       </section>
 
       <section aria-label="ยอดลงทะเบียนรายวัน">

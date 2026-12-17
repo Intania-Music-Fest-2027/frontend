@@ -2,26 +2,28 @@ import type { ChartConfig } from '@/components/ui/chart'
 import { GENDER_OPTIONS } from '@/features/auth/register/constants'
 import type { GenderKey } from '@/types/admin/dashboard'
 
+// Brand-anchored palette matching globals.css (--primary #d83730, status-gold #e0a100,
+// bg-base #1a0305, brand-active #ff6a6f, status-ok #4be08c, brand-red-dark #6e1b18, ...).
 export const CHART_PALETTE = [
-  '#2563eb',
-  '#ea580c',
-  '#16a34a',
-  '#ca8a04',
-  '#db2777',
-  '#7c3aed',
-  '#0891b2',
-  '#65a30d',
-  '#f97316',
-  '#0d9488',
+  '#d83730',
+  '#e0a100',
+  '#1a0305',
+  '#ff6a6f',
+  '#4be08c',
+  '#6e1b18',
+  '#a12d2a',
+  '#c09497',
+  '#f59e0b',
+  '#7f1d1d',
 ] as const
 
-export const MUTED_SLICE_COLOR = '#9e8a8c'
-export const REGISTERED_COLOR = '#d8141c'
+export const MUTED_SLICE_COLOR = '#c09497'
+export const REGISTERED_COLOR = '#d83730'
 export const REMAINING_COLOR = '#f4e6e7'
-export const DAILY_BAR_COLOR = '#d8141c'
+export const DAILY_BAR_COLOR = '#d83730'
 
 export const CHART_TOOLTIP_CLASS =
-  'rounded-none border-2 border-bg-base bg-bg-base text-white shadow-[4px_4px_0_var(--color-primary)] [&_.text-muted-foreground]:text-white/75 [&_.text-foreground]:text-white'
+  'rounded-none border-2 border-bg-base bg-bg-base font-card text-white shadow-[4px_4px_0_var(--color-brand-red-dark)] [&_.text-muted-foreground]:text-text-secondary [&_.text-foreground]:font-display [&_.text-foreground]:text-white'
 
 export const GENDER_LABELS: Record<GenderKey, string> = Object.fromEntries(
   GENDER_OPTIONS.map((option) => [option.value, option.label]),

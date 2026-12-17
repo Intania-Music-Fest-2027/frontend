@@ -1,39 +1,28 @@
-import { dehydrate, HydrationBoundary, QueryClient } from '@tanstack/react-query'
 import type { Metadata } from 'next'
-import { io } from 'next/cache'
-import { Suspense } from 'react'
 
+import { AdminGuard } from '@/components/authorization/admin-guard'
 import { AdminPageHeader } from '@/features/admin/components/admin-page-header'
-import {
-  AdminSettingsSkeleton,
-  AdminSettingsView,
-} from '@/features/admin/settings/components/admin-settings-view'
-import { adminSettingsQueryOptions } from '@/services/hooks/use-admin'
+import { AdminSettingsView } from '@/features/admin/settings/components/admin-settings-view'
+
+import AdminSettingsLoading from './loading'
 
 export const metadata: Metadata = {
   title: 'Admin Settings',
 }
 
-async function AdminSettingsContent() {
-  await io()
-  const queryClient = new QueryClient()
-  await queryClient.query(adminSettingsQueryOptions).catch(() => {})
-
-  return (
-    <HydrationBoundary state={dehydrate(queryClient)}>
-      <AdminSettingsView />
-    </HydrationBoundary>
-  )
-}
-
 export default function AdminSettingsPage() {
   return (
-    <div className="flex flex-col gap-8">
-      <AdminPageHeader backHref="/admin" backLabel="กลับไปหน้า Admin Portal" title="Admin Settings" />
+    <AdminGuard fallback={<AdminSettingsLoading />}>
+      <div className="flex flex-col gap-8">
+        <AdminPageHeader
+          backHref="/admin"
+          backLabel="กลับไปหน้า Admin Portal"
+          title="ตั้งค่าระบบ"
+          tag="SETTINGS"
+        />
 
-      <Suspense fallback={<AdminSettingsSkeleton />}>
-        <AdminSettingsContent />
-      </Suspense>
-    </div>
+        <AdminSettingsView />
+      </div>
+    </AdminGuard>
   )
 }

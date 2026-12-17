@@ -16,3 +16,36 @@ export interface MyPoints {
   /** Users who signed up with the user's invite code. */
   invitedCount: number
 }
+
+/**
+ * Where a point transaction came from:
+ * - `inviter`: a friend used your invite code
+ * - `invitee`: you used a friend's code at sign-up
+ * - `redeem`: a redeem code
+ * - `scan`: an activity scan
+ * - `redemption`: spent on a reward
+ * - `admin`: changed by an admin
+ */
+export type PointSource = 'inviter' | 'invitee' | 'redeem' | 'scan' | 'redemption' | 'admin'
+
+export interface PointTransaction {
+  /** Point transaction id. */
+  id: string
+  /** Points added (positive) or taken away (negative). */
+  amount: number
+  /** Where the points came from. */
+  source: PointSource
+  /**
+   * Note on the change: the activity name for scan, the admin's note for admin (shown to the user
+   * as the admin wrote it), null for inviter and invitee.
+   */
+  reason: string | null
+  /** When the points changed (RFC 3339 timestamp). */
+  createdAt: string
+}
+
+/** GET /v1/me/points/history: every point change of the signed-in user, newest first. */
+export interface MyPointsHistory {
+  /** Every point change of the user, newest first. */
+  transactions: PointTransaction[]
+}

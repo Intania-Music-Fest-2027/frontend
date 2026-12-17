@@ -1,10 +1,6 @@
-import { GuestHome } from '@/features/home/components/guest-home'
-import { MemberHome } from '@/features/home/components/member-home'
-import { getSignedInUser } from '@/lib/signed-in-user'
+import { SessionHome } from '@/features/home/components/session-home'
 
 // Figma "F-01 / Home": the guest poster, or the member's points once signed in.
-// Wrapped in Suspense by loading.tsx (Cache Components) because it reads the session cookie.
-export default async function HomePage() {
-  const user = await getSignedInUser()
-  return user ? <MemberHome user={user} /> : <GuestHome />
+export default function HomePage() {
+  return <SessionHome />
 }

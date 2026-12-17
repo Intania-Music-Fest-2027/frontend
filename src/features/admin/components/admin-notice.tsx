@@ -36,7 +36,7 @@ export interface AdminQueryErrorProps {
 }
 
 const ACTION_BUTTON_CLASS =
-  'rounded-none bg-bg-base px-5 text-white shadow-[4px_4px_0_var(--color-primary)] hover:bg-bg-base/90'
+  'h-11 cursor-pointer rounded-none bg-bg-base px-5 font-card font-medium text-white shadow-[4px_4px_0_var(--color-primary)] hover:bg-bg-base/90'
 
 export function AdminQueryError({
   error,

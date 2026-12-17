@@ -1,10 +1,10 @@
 import { queryOptions, useMutation, useQuery, useQueryClient } from '@tanstack/react-query'
 
-import { getMe, updateMe } from '@/services/api/me'
+import { getSession, updateMe } from '@/services/api/me'
 
 export const meQueryOptions = queryOptions({
   queryKey: ['me'],
-  queryFn: getMe,
+  queryFn: getSession,
   retry: false,
 })
 

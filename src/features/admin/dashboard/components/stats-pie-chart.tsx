@@ -9,6 +9,7 @@ import {
   ChartTooltipContent,
 } from '@/components/ui/chart'
 import { AdminCard } from '@/features/admin/components/admin-card'
+import { ADMIN_DASHED_DIVIDER_CLASS } from '@/features/admin/const'
 import { cn } from '@/utils/cn'
 
 import { CHART_TOOLTIP_CLASS } from '../const'
@@ -16,6 +17,7 @@ import { formatPercentage, PieChartItem } from '../utils'
 
 export interface StatsPieChartProps {
   title: string
+  tag?: string
   items: PieChartItem[]
   emptyMessage?: string
   className?: string
@@ -23,6 +25,7 @@ export interface StatsPieChartProps {
 
 export const StatsPieChart = ({
   title,
+  tag,
   items,
   emptyMessage = 'ยังไม่มีข้อมูล',
   className,
@@ -46,9 +49,16 @@ export const StatsPieChart = ({
       className={cn('h-full', className)}
       contentClassName="flex h-full flex-col gap-5 p-5"
     >
-      <div className="flex flex-col gap-2">
-        <h2 className="text-lg font-semibold tracking-[-0.01em] text-black">{title}</h2>
-        <div className="h-[2px] w-full bg-bg-base" aria-hidden="true" />
+      <div className="flex flex-col gap-3">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="font-card text-lg leading-[1.2] font-semibold text-bg-base">{title}</h2>
+          {tag ? (
+            <span className="bg-bg-base px-2 py-1 font-display text-xs leading-[1.2] font-bold tracking-[0.06em] text-white">
+              {tag}
+            </span>
+          ) : null}
+        </div>
+        <hr className={ADMIN_DASHED_DIVIDER_CLASS} />
       </div>
 
       <div className="flex flex-1 flex-col justify-between gap-5">
@@ -76,7 +86,7 @@ export const StatsPieChart = ({
             </PieChart>
           </ChartContainer>
         ) : (
-          <div className="mx-auto flex h-[196px] w-[196px] items-center justify-center rounded-full border-2 border-bg-base/20 bg-surface-pink text-xs font-medium text-bg-base/70">
+          <div className="mx-auto flex h-[196px] w-[196px] items-center justify-center rounded-full border-2 border-bg-base/20 bg-surface-pink text-xs font-medium text-brand-red-dark">
             {emptyMessage}
           </div>
         )}
@@ -90,11 +100,11 @@ export const StatsPieChart = ({
                   style={{ backgroundColor: item.fill }}
                   aria-hidden="true"
                 />
-                <span className="truncate font-medium text-bg-base/80">{item.label}</span>
-                <span className="ml-auto font-semibold tabular-nums text-bg-base">
+                <span className="truncate font-medium text-bg-base">{item.label}</span>
+                <span className="ml-auto font-display text-sm font-bold tabular-nums text-bg-base">
                   {item.count.toLocaleString()}
                 </span>
-                <span className="w-12 shrink-0 text-right tabular-nums text-bg-base/65">
+                <span className="w-13 shrink-0 text-right font-display font-medium tabular-nums text-brand-red-dark">
                   {formatPercentage(item.count, total)}
                 </span>
               </li>
