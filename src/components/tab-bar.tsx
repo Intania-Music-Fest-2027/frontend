@@ -26,7 +26,7 @@ type Props = {
 type Item = { tab: Tab; href: string; label: string; icon: React.ReactNode }
 
 function activeTabFor(pathname: string): Tab | undefined {
-  if (pathname === '/') return 'home'
+  if (pathname === '/' || pathname === '/points' || pathname.startsWith('/points/')) return 'home'
   if (pathname === '/rank' || pathname.startsWith('/rank/')) return 'rank'
   if (pathname === '/ticket' || pathname.startsWith('/ticket/')) return 'ticket'
   if (pathname === '/contact' || pathname.startsWith('/contact/')) return 'contact'
