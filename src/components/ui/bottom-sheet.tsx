@@ -78,6 +78,13 @@ export function BottomSheetContent({ children, className, preventClose = false }
   const mounted = useSyncExternalStore(subscribeNoop, isClient, isServer)
   const prefersReducedMotion = useReducedMotion()
   const panelRef = useRef<HTMLDivElement>(null)
+  const onOpenChangeRef = useRef(onOpenChange)
+  const preventCloseRef = useRef(preventClose)
+
+  useEffect(() => {
+    onOpenChangeRef.current = onOpenChange
+    preventCloseRef.current = preventClose
+  }, [onOpenChange, preventClose])
 
   useEffect(() => {
     if (!open) return
@@ -92,9 +99,9 @@ export function BottomSheetContent({ children, className, preventClose = false }
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key === 'Escape') {
-        if (!preventClose) {
+        if (!preventCloseRef.current) {
           event.preventDefault()
-          onOpenChange(false)
+          onOpenChangeRef.current(false)
         }
         return
       }
@@ -130,7 +137,7 @@ export function BottomSheetContent({ children, className, preventClose = false }
       document.body.style.overflow = previousOverflow
       previouslyFocused?.focus({ preventScroll: true })
     }
-  }, [open, preventClose, onOpenChange])
+  }, [open])
 
   if (!mounted) return null
 
