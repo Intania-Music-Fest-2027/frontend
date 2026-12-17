@@ -1,7 +1,8 @@
-import { ArrowRight } from 'lucide-react'
 import type { Metadata } from 'next'
+import Image from 'next/image'
 import Link from 'next/link'
 
+import { AdminGuard } from '@/components/authorization/admin-guard'
 import { AdminCard } from '@/features/admin/components/admin-card'
 import { AdminPageHeader } from '@/features/admin/components/admin-page-header'
 import { ADMIN_PORTAL_ITEMS } from '@/features/admin/const'
@@ -12,21 +13,19 @@ export const metadata: Metadata = {
 
 export default function AdminPage() {
   return (
-    <div className="flex flex-col gap-10">
-      <AdminPageHeader backHref="/" backLabel="กลับหน้าแรก" />
+    <AdminGuard>
+      <div className="flex flex-col gap-8">
+        <AdminPageHeader backHref="/" backLabel="กลับหน้าแรก" title="แอดมินพอร์ทัล" tag="ADMIN" />
 
-      <AdminCard as="section" contentClassName="flex flex-col gap-6 px-5 pt-6 pb-8 sm:px-6">
-        <h1 className="text-2xl leading-[1.6] font-semibold tracking-[-0.01em] text-black">
-          Admin Portal
-        </h1>
-
-        <div className="flex flex-col gap-4">
-          <div className="flex items-center gap-2">
-            <span className="text-sm font-medium text-bg-base">เมนูจัดการ</span>
-            <span className="h-[2px] flex-1 bg-bg-base" aria-hidden="true" />
+        <section aria-label="เมนูจัดการ" className="flex flex-col gap-4">
+          <div className="flex items-center gap-3">
+            <h2 className="bg-bg-base px-2.5 py-1 font-card text-sm leading-[1.2] font-semibold text-white">
+              เมนูจัดการ
+            </h2>
+            <span className="h-0.5 flex-1 bg-bg-base" aria-hidden="true" />
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
             {ADMIN_PORTAL_ITEMS.map((item) => {
               const Icon = item.icon
 
@@ -34,27 +33,51 @@ export default function AdminPage() {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className="group flex flex-col justify-between gap-4 border-2 border-bg-base bg-white p-4 text-bg-base transition-all duration-150 hover:bg-bg-base hover:text-white hover:shadow-[4px_4px_0_var(--color-primary)]"
+                  className="group block outline-offset-4 focus-visible:outline-2 focus-visible:outline-white"
                 >
-                  <div className="flex items-center justify-between">
-                    <div className="flex size-10 items-center justify-center border border-bg-base bg-surface-pink text-brand-red-ink transition-colors group-hover:border-primary group-hover:bg-primary group-hover:text-white">
-                      <Icon className="size-5" />
-                    </div>
-                    <ArrowRight className="size-5 text-bg-base/70 transition-transform group-hover:translate-x-0.5 group-hover:text-white" />
-                  </div>
+                  <AdminCard
+                    className="h-full transition-transform duration-150 group-hover:-translate-x-0.5 group-hover:-translate-y-0.5"
+                    contentClassName="flex h-full flex-col justify-between p-0"
+                  >
+                    <div className="flex flex-col gap-4 p-5">
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="flex size-12 shrink-0 items-center justify-center bg-brand-red-ink text-white [clip-path:polygon(0_0,calc(100%-8px)_0,100%_8px,100%_100%,0_100%)]">
+                          <Icon className="size-6" />
+                        </div>
+                        <span className="bg-bg-base px-2 py-1 font-display text-xs leading-[1.2] font-bold tracking-[0.06em] text-white">
+                          {item.tag}
+                        </span>
+                      </div>
 
-                  <div className="flex flex-col gap-1">
-                    <h2 className="text-lg font-semibold">{item.title}</h2>
-                    <p className="text-sm leading-[1.6] text-bg-base/75 group-hover:text-white/80">
-                      {item.description}
-                    </p>
-                  </div>
+                      <div className="flex flex-col gap-1">
+                        <h3 className="font-card text-xl leading-[1.3] font-semibold text-bg-base">
+                          {item.title}
+                        </h3>
+                        <p className="font-card text-sm leading-[1.6] text-brand-red-dark">
+                          {item.description}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center justify-between bg-bg-base px-5 py-3 text-white transition-colors group-hover:bg-bg-deep">
+                      <span className="font-card text-sm leading-[1.2] font-medium text-text-secondary group-hover:text-white">
+                        เปิดหน้าจัดการ
+                      </span>
+                      <Image
+                        src="/icons/chevron-right-white.svg"
+                        alt=""
+                        width={20}
+                        height={20}
+                        className="transition-transform group-hover:translate-x-0.5"
+                      />
+                    </div>
+                  </AdminCard>
                 </Link>
               )
             })}
           </div>
-        </div>
-      </AdminCard>
-    </div>
+        </section>
+      </div>
+    </AdminGuard>
   )
 }

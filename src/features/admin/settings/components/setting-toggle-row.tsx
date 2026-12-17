@@ -37,11 +37,11 @@ export function SettingToggleRow({
           disabled ? 'cursor-not-allowed' : 'cursor-pointer',
         )}
       >
-        <span className="text-base font-semibold text-bg-base">{title}</span>
-        <span className="text-sm text-bg-base/75">{description}</span>
-        {hint ? <span className="text-xs text-bg-base/60">{hint}</span> : null}
+        <span className="font-card text-base font-semibold text-bg-base">{title}</span>
+        <span className="font-card text-sm text-brand-red-dark">{description}</span>
+        {hint ? <span className="font-card text-xs text-bg-base/60">{hint}</span> : null}
         {warning ? (
-          <span className="mt-0.5 text-xs font-medium text-brand-red-ink">{warning}</span>
+          <span className="mt-0.5 font-card text-xs font-medium text-brand-red-ink">{warning}</span>
         ) : null}
       </label>
 

@@ -57,12 +57,13 @@ export function AdminSettingsView() {
     <div className="flex flex-col gap-5">
       <SettingSectionCard
         title="ลงทะเบียน"
+        tag="REGISTRATION"
         icon={Users}
         banner={
           <div className="flex items-stretch gap-4 border border-bg-base bg-surface-pink pr-4">
             <div className="w-2 shrink-0 bg-brand-red-ink" aria-hidden="true" />
             <div className="flex flex-wrap items-center gap-x-2 gap-y-1 py-2.5 text-sm text-bg-base">
-              <span className="font-medium text-bg-base/75">สถานะปัจจุบัน:</span>
+              <span className="font-medium text-brand-red-dark">สถานะปัจจุบัน:</span>
               <span className="font-semibold">
                 {REGISTRATION_PHASE_LABELS[data.registrationPhase]}
               </span>
@@ -86,7 +87,7 @@ export function AdminSettingsView() {
         ))}
       </SettingSectionCard>
 
-      <SettingSectionCard title="หน้าเว็บ" icon={Home}>
+      <SettingSectionCard title="หน้าเว็บ" tag="PAGES" icon={Home}>
         {PAGE_TOGGLE_SETTINGS.map((setting) => {
           const isChecked = data[setting.key]
           const closedWarning =

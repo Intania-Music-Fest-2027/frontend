@@ -7,6 +7,7 @@ import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from 'recharts'
 
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from '@/components/ui/chart'
 import { AdminCard } from '@/features/admin/components/admin-card'
+import { ADMIN_DASHED_DIVIDER_CLASS } from '@/features/admin/const'
 import { DailySignUp } from '@/types/admin/dashboard'
 
 import { CHART_TOOLTIP_CLASS, DAILY_REGISTRATION_CHART_CONFIG } from '../const'
@@ -26,9 +27,14 @@ export const DailyRegistrationBarGraph = ({
 }: DailyRegistrationBarGraphProps) => {
   return (
     <AdminCard as="section" className={className} contentClassName="flex flex-col gap-5 p-5">
-      <div className="flex flex-col gap-2">
-        <h2 className="text-lg font-semibold tracking-[-0.01em] text-black">{title}</h2>
-        <div className="h-[2px] w-full bg-bg-base" aria-hidden="true" />
+      <div className="flex flex-col gap-3">
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="font-card text-lg leading-[1.2] font-semibold text-bg-base">{title}</h2>
+          <span className="bg-bg-base px-2 py-1 font-display text-xs leading-[1.2] font-bold tracking-[0.06em] text-white">
+            DAILY
+          </span>
+        </div>
+        <hr className={ADMIN_DASHED_DIVIDER_CLASS} />
       </div>
 
       {data.length > 0 ? (
@@ -45,7 +51,7 @@ export const DailyRegistrationBarGraph = ({
             <XAxis
               dataKey="date"
               tickLine={false}
-              axisLine={{ stroke: '#1a0305', strokeWidth: 1.5 }}
+              axisLine={{ stroke: '#1a0305', strokeWidth: 2 }}
               tickMargin={10}
               tickFormatter={(value: string) => dayjs(value).locale('th').format('D MMM')}
             />
@@ -57,7 +63,7 @@ export const DailyRegistrationBarGraph = ({
               width={44}
             />
             <ChartTooltip
-              cursor={{ fill: 'rgba(216, 20, 28, 0.1)' }}
+              cursor={{ fill: 'rgba(216, 55, 48, 0.12)' }}
               content={
                 <ChartTooltipContent
                   className={CHART_TOOLTIP_CLASS}
@@ -73,7 +79,7 @@ export const DailyRegistrationBarGraph = ({
           </BarChart>
         </ChartContainer>
       ) : (
-        <div className="flex h-[220px] items-center justify-center border border-bg-base bg-surface-pink text-sm font-medium text-bg-base/75">
+        <div className="flex h-[220px] items-center justify-center border border-bg-base bg-surface-pink text-sm font-medium text-brand-red-dark">
           ยังไม่มีข้อมูลการลงทะเบียนรายวัน
         </div>
       )}
