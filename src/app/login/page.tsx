@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 // so its details are fixed here; later rounds will need their own content.
 export default function LoginPage({ searchParams }: PageProps<'/login'>) {
   return (
-    <main className="flex flex-1 justify-center overflow-hidden bg-[linear-gradient(to_bottom,var(--color-brand-red-dark),var(--color-primary))]">
+    <main className="flex flex-1 justify-center overflow-hidden bg-page">
       <div className="relative flex w-full max-w-[430px] flex-col gap-16 pt-20 pb-12">
         <VinylRecord className="absolute top-[-193px] left-full h-[388px] w-[390px] -translate-x-1/2" />
 

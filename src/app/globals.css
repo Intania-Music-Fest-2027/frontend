@@ -68,6 +68,19 @@
 }
 
 /*
+ * Page backgrounds from Figma: red with diagonal light beams, scaled to cover the page.
+ * bg-page (Figma "background") has a crowd along the bottom, for Home Guest, Login and Register.
+ * bg-page-inner (Figma "background-inner") has no crowd, for the pages inside the tab bar.
+ */
+@utility bg-page {
+  background: url('/images/page-bg.webp') center / cover no-repeat var(--color-primary);
+}
+
+@utility bg-page-inner {
+  background: url('/images/page-bg-inner.webp') center / cover no-repeat var(--color-primary);
+}
+
+/*
  * The app has a single dark theme taken from the Figma design, so there is no light/.dark split.
  * <html class="dark"> is still set so shadcn components use their dark: variants.
  * Colors are sampled from the Figma exports; check them against Figma when we get edit access.
