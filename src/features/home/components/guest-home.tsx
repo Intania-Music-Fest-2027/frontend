@@ -9,7 +9,7 @@ import { Countdown } from './countdown'
 /** Figma "F-01 / Home — Guest": the event poster, a sign-in button and a countdown. */
 export function GuestHome() {
   return (
-    <main className="relative flex flex-1 flex-col overflow-hidden bg-[linear-gradient(to_bottom,var(--color-brand-red-dark),var(--color-primary))]">
+    <main className="relative flex flex-1 flex-col overflow-hidden bg-page">
       {/* Stage lights: a brighter red glow at the top. */}
       <div className="absolute inset-x-0 top-0 h-[230px] bg-[linear-gradient(to_bottom,#d0403ef2,#a8191f99_45%,#2a050800)]" />
 

@@ -1,6 +1,6 @@
 export default function HomeLoading() {
   return (
-    <main className="flex flex-1 justify-center bg-primary">
+    <main className="flex flex-1 justify-center bg-page-inner">
       <div
         className="flex w-full max-w-[430px] animate-pulse flex-col gap-6 px-5 pt-20 pb-28"
         aria-busy="true"

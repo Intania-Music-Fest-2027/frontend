@@ -10,7 +10,7 @@ import { InvitedCount, PointsCard } from './my-points'
 /** Figma "F-01 / Home — Eng": the member's points and invite code. */
 export function MemberHome({ user }: { user: Profile }) {
   return (
-    <main className="relative flex flex-1 flex-col overflow-hidden bg-primary">
+    <main className="relative flex flex-1 flex-col overflow-hidden bg-page-inner">
       <div className="relative mx-auto flex w-full max-w-[430px] flex-col items-center gap-6 pt-20 pb-28">
         <VinylRecord className="absolute top-[-288px] left-1/2 h-[388px] w-[390px] -translate-x-1/2" />
 

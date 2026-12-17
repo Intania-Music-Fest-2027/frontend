@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 // sign-up cookie.
 export default function RegisterPage() {
   return (
-    <main className="flex flex-1 justify-center overflow-hidden bg-[linear-gradient(to_bottom,var(--color-brand-red-dark),var(--color-primary))]">
+    <main className="flex flex-1 justify-center overflow-hidden bg-page">
       <div className="relative flex w-full max-w-[430px] flex-col gap-8 pt-20">
         <VinylRecord className="absolute top-[-193px] left-full h-[388px] w-[390px] -translate-x-1/2" />
         <BackHeader href="/login" backLabel="กลับไปหน้าเข้าสู่ระบบ" />
