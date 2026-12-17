@@ -7,7 +7,7 @@ import { ChannelSection } from '@/features/contact/components/channel-section'
 import { SocialCard } from '@/features/contact/components/social-card'
 
 export const metadata: Metadata = {
-  title: 'ติดต่อ & ติดตาม | Intania Music Fest 2027',
+  title: 'Contact',
 }
 
 /** Figma "F-05 / Contact": the festival's social accounts. */

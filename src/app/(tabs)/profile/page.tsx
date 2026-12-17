@@ -8,7 +8,7 @@ import { ProfileView } from '@/features/profile/components/profile-view'
 import { getSignedInUser } from '@/lib/signed-in-user'
 
 export const metadata: Metadata = {
-  title: 'โปรไฟล์ | Intania Music Fest 2027',
+  title: 'Profile',
 }
 
 /**

@@ -9,7 +9,7 @@ import { GoogleLoginButton } from '@/features/auth/components/google-login-butto
 import { LoginError } from '@/features/auth/components/login-error'
 
 export const metadata: Metadata = {
-  title: 'เข้าสู่ระบบ | Intania Music Fest 2027',
+  title: 'Login',
 }
 
 // Figma "F-02 / Login — P1 Early Bird". Only the Early Bird round (Engineering students) is open,

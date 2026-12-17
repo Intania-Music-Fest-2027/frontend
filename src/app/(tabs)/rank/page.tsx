@@ -4,7 +4,7 @@ import { GroupRankView } from '@/features/rank/components/group-rank-view'
 import { getSignedInUser } from '@/lib/signed-in-user'
 
 export const metadata: Metadata = {
-  title: 'อันดับกลุ่ม | Intania Music Fest 2027',
+  title: 'Ranking',
 }
 
 // Wrapped in Suspense by loading.tsx (Cache Components) because it reads the session cookie.

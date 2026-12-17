@@ -5,7 +5,7 @@ import { VinylRecord } from '@/components/vinyl-record'
 import { RegisterView } from '@/features/auth/register/components/register-view'
 
 export const metadata: Metadata = {
-  title: 'ลงทะเบียน | Intania Music Fest 2027',
+  title: 'Register',
 }
 
 // Figma "F-02 / Register — Eng". The Google callback sends new users here with a 30-minute
