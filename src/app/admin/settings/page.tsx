@@ -1,6 +1,5 @@
 import { dehydrate, HydrationBoundary, QueryClient } from '@tanstack/react-query'
 import type { Metadata } from 'next'
-import { io } from 'next/cache'
 import { Suspense } from 'react'
 
 import { AdminPageHeader } from '@/features/admin/components/admin-page-header'
@@ -8,6 +7,7 @@ import {
   AdminSettingsSkeleton,
   AdminSettingsView,
 } from '@/features/admin/settings/components/admin-settings-view'
+import { requireAdmin } from '@/lib/authorization'
 import { adminSettingsQueryOptions } from '@/services/hooks/use-admin'
 
 export const metadata: Metadata = {
@@ -15,7 +15,6 @@ export const metadata: Metadata = {
 }
 
 async function AdminSettingsContent() {
-  await io()
   const queryClient = new QueryClient()
   await queryClient.query(adminSettingsQueryOptions).catch(() => {})
 
@@ -26,7 +25,9 @@ async function AdminSettingsContent() {
   )
 }
 
-export default function AdminSettingsPage() {
+export default async function AdminSettingsPage() {
+  await requireAdmin()
+
   return (
     <div className="flex flex-col gap-8">
       <AdminPageHeader backHref="/admin" backLabel="กลับไปหน้า Admin Portal" title="Admin Settings" />

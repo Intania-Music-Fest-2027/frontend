@@ -1,6 +1,5 @@
 import { dehydrate, HydrationBoundary, QueryClient } from '@tanstack/react-query'
 import type { Metadata } from 'next'
-import { io } from 'next/cache'
 import { Suspense } from 'react'
 
 import { AdminPageHeader } from '@/features/admin/components/admin-page-header'
@@ -8,6 +7,7 @@ import {
   AdminDashboardSkeleton,
   AdminDashboardView,
 } from '@/features/admin/dashboard/components/admin-dashboard-view'
+import { requireAdmin } from '@/lib/authorization'
 import { adminDashboardQueryOptions } from '@/services/hooks/use-admin'
 
 export const metadata: Metadata = {
@@ -15,7 +15,6 @@ export const metadata: Metadata = {
 }
 
 async function AdminDashboardContent() {
-  await io()
   const queryClient = new QueryClient()
   await queryClient.query(adminDashboardQueryOptions).catch(() => {})
 
@@ -26,7 +25,9 @@ async function AdminDashboardContent() {
   )
 }
 
-export default function AdminDashboardPage() {
+export default async function AdminDashboardPage() {
+  await requireAdmin()
+
   return (
     <div className="flex flex-col gap-8">
       <AdminPageHeader

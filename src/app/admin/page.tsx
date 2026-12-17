@@ -5,12 +5,15 @@ import Link from 'next/link'
 import { AdminCard } from '@/features/admin/components/admin-card'
 import { AdminPageHeader } from '@/features/admin/components/admin-page-header'
 import { ADMIN_PORTAL_ITEMS } from '@/features/admin/const'
+import { requireAdmin } from '@/lib/authorization'
 
 export const metadata: Metadata = {
   title: 'Admin Portal',
 }
 
-export default function AdminPage() {
+export default async function AdminPage() {
+  await requireAdmin()
+
   return (
     <div className="flex flex-col gap-10">
       <AdminPageHeader backHref="/" backLabel="กลับหน้าแรก" />
