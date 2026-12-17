@@ -15,7 +15,12 @@ export default function AdminPage() {
   return (
     <AdminGuard>
       <div className="flex flex-col gap-8">
-        <AdminPageHeader backHref="/" backLabel="กลับหน้าแรก" title="แอดมินพอร์ทัล" tag="ADMIN" />
+        <AdminPageHeader
+          backHref="/profile"
+          backLabel="กลับไปหน้าโปรไฟล์"
+          title="แอดมินพอร์ทัล"
+          tag="ADMIN"
+        />
 
         <section aria-label="เมนูจัดการ" className="flex flex-col gap-4">
           <div className="flex items-center gap-3">
