@@ -4,7 +4,7 @@ import { PageHeader } from '@/components/page-header'
 import { TicketComingSoonCard } from '@/features/ticket/components/ticket-coming-soon-card'
 
 export const metadata: Metadata = {
-  title: 'บัตรเข้างาน | Intania Music Fest 2027',
+  title: 'Ticket',
 }
 
 /** Figma "F-04 / Ticket — Coming Soon": countdown and schedule before tickets open. */

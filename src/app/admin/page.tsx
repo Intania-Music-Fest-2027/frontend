@@ -7,7 +7,7 @@ import { AdminPageHeader } from '@/features/admin/components/admin-page-header'
 import { ADMIN_PORTAL_ITEMS } from '@/features/admin/const'
 
 export const metadata: Metadata = {
-  title: 'แอดมิน | Intania Music Fest 2027',
+  title: 'Admin Portal',
 }
 
 export default function AdminPage() {

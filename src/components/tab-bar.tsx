@@ -78,37 +78,37 @@ export function TabBarView({ active, session, onSelect }: Props) {
       aria-label="เมนูหลัก"
       className="fixed inset-x-0 bottom-0 z-40 border-t border-white/12 bg-bg-tabbar pb-[max(1.5rem,env(safe-area-inset-bottom))]"
     >
-      <div className="relative mx-auto flex h-16 max-w-[430px] justify-between px-1.5">
+      <div className="mx-auto grid h-16 max-w-[430px] grid-cols-5 px-1 min-[390px]:px-1.5">
         {left.map((item) => (
           <TabLink key={item.tab} item={item} active={item.tab === active} onSelect={onSelect} />
         ))}
-        <div className="w-18 shrink-0" />
-        {right.map((item) => (
-          <TabLink key={item.tab} item={item} active={item.tab === active} onSelect={onSelect} />
-        ))}
-        {last ? (
-          <TabLink item={last} active={last.tab === active} onSelect={onSelect} />
-        ) : (
-          <div aria-hidden className="w-18 shrink-0" />
-        )}
 
         {/* The ticket sits on a red disc that rises above the bar. */}
         <Link
           href="/ticket"
           aria-current={active === 'ticket' ? 'page' : undefined}
           onNavigate={() => onSelect?.('ticket')}
-          className="absolute -top-[27px] left-1/2 flex w-20 -translate-x-1/2 flex-col items-center gap-1 text-[11.5px] font-semibold text-white"
+          className="-mt-[22px] flex min-w-0 flex-col items-center gap-1 text-[10px] font-semibold whitespace-nowrap text-white outline-offset-2 focus-visible:outline-2 focus-visible:outline-white min-[360px]:-mt-[27px] min-[360px]:text-[11.5px]"
         >
-          <span className="relative flex size-16 items-center justify-center rounded-full border-5 border-bg-tabbar bg-primary">
+          <span className="relative flex size-14 shrink-0 items-center justify-center rounded-full border-5 border-bg-tabbar bg-primary min-[360px]:size-16">
             <TicketIcon />
             {session === 'guest' && (
-              <span className="absolute top-[35px] left-[35px] flex size-6 items-center justify-center rounded-full border-2 border-bg-tabbar bg-white">
+              <span className="absolute -right-[5px] -bottom-[5px] flex size-6 items-center justify-center rounded-full border-2 border-bg-tabbar bg-white">
                 <LockIcon />
               </span>
             )}
           </span>
           บัตรเข้างาน
         </Link>
+
+        {right.map((item) => (
+          <TabLink key={item.tab} item={item} active={item.tab === active} onSelect={onSelect} />
+        ))}
+        {last ? (
+          <TabLink item={last} active={last.tab === active} onSelect={onSelect} />
+        ) : (
+          <div aria-hidden className="min-w-0" />
+        )}
       </div>
     </nav>
   )
@@ -129,7 +129,7 @@ function TabLink({
       aria-current={active ? 'page' : undefined}
       onNavigate={() => onSelect?.(item.tab)}
       className={cn(
-        'flex w-18 shrink-0 flex-col items-center gap-[3px] pt-3 text-[11.5px] font-medium text-text-muted',
+        'flex min-w-0 flex-col items-center gap-[3px] pt-3 text-[10px] font-medium whitespace-nowrap text-text-muted outline-offset-[-2px] focus-visible:outline-2 focus-visible:outline-white min-[360px]:text-[11.5px]',
         active && 'font-bold text-brand-active',
       )}
     >

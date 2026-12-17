@@ -6,7 +6,7 @@ import { VinylRecord } from '@/components/vinyl-record'
 import { SessionProfile } from '@/features/profile/components/session-profile'
 
 export const metadata: Metadata = {
-  title: 'โปรไฟล์ | Intania Music Fest 2027',
+  title: 'Profile',
 }
 
 /**

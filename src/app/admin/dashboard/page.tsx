@@ -1,6 +1,5 @@
 import { dehydrate, HydrationBoundary, QueryClient } from '@tanstack/react-query'
 import type { Metadata } from 'next'
-import { io } from 'next/cache'
 import { Suspense } from 'react'
 
 import { AdminPageHeader } from '@/features/admin/components/admin-page-header'
@@ -15,7 +14,6 @@ export const metadata: Metadata = {
 }
 
 async function AdminDashboardContent() {
-  await io()
   const queryClient = new QueryClient()
   await queryClient.query(adminDashboardQueryOptions).catch(() => {})
 
