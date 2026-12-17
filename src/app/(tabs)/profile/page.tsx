@@ -23,10 +23,10 @@ export default function ProfilePage() {
         sizes="100vw"
         className="pointer-events-none object-cover"
       />
-      {/* Peeks 160px above the bottom of the screen, behind the tab bar, as in Figma. */}
-      <VinylRecord className="absolute -bottom-[228px] left-1/2 h-[388px] w-[390px] -translate-x-1/2" />
+      {/* Peeks 144px above the bottom of the screen, behind the tab bar and clear of the buttons. */}
+      <VinylRecord className="absolute -bottom-[244px] left-1/2 h-[388px] w-[390px] -translate-x-1/2" />
 
-      <div className="relative mx-auto w-full max-w-[430px] pt-14 pb-28">
+      <div className="relative mx-auto w-full max-w-[430px] pt-14 pb-44">
         <PageHeader title="โปรไฟล์" tag="PROFILE" />
         <SessionProfile />
       </div>

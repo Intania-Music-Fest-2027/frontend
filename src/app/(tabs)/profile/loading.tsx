@@ -3,7 +3,7 @@ import { PageHeader } from '@/components/page-header'
 export default function ProfileLoading() {
   return (
     <main className="relative flex flex-1 flex-col overflow-hidden bg-primary">
-      <div className="relative mx-auto w-full max-w-[430px] pt-14 pb-28">
+      <div className="relative mx-auto w-full max-w-[430px] pt-14 pb-44">
         <PageHeader title="โปรไฟล์" tag="PROFILE" />
         <div
           className="flex animate-pulse flex-col gap-10 px-5 pt-8"
