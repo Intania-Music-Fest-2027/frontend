@@ -41,6 +41,12 @@ export function getSignupErrorAction(error: unknown): SignupErrorAction {
       return { type: 'form', message: 'ยังไม่เปิดลงทะเบียนสำหรับบัญชีของคุณในรอบนี้' }
     case 'INVITE_NOT_FOUND':
       return { type: 'fields', errors: [{ field: 'inviterCode', message: 'ไม่พบรหัสเชิญนี้' }] }
+    case 'INVITE_LIMIT_REACHED':
+      // A code can be used by at most 100 people (backend invite.MaxInvitees).
+      return {
+        type: 'fields',
+        errors: [{ field: 'inviterCode', message: 'รหัสเชิญนี้ถูกใช้ครบ 100 ครั้งแล้ว' }],
+      }
     case 'VALIDATION_FAILED': {
       // The backend reports fields as "body.firstName".
       const errors = (error.errors ?? [])
