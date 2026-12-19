@@ -8,7 +8,13 @@ import { ENG_GROUPS } from './constants'
 
 export { formatPhone }
 
-const requiredText = (message: string) => z.string().trim().min(1, { error: message }).max(100)
+/** Zod's own messages are in English, so every check here gives a Thai one. */
+const requiredText = (label: string, max: number) =>
+  z
+    .string()
+    .trim()
+    .min(1, { error: `กรุณากรอก${label}` })
+    .max(max, { error: `${label}ยาวได้ไม่เกิน ${max} ตัวอักษร` })
 
 type SchemaOptions = {
   needsEngGroup: boolean
@@ -31,16 +37,16 @@ export function createRegisterSchema({ needsEngGroup, canPickUserType }: SchemaO
 
   return z
     .object({
-      firstName: requiredText('กรุณากรอกชื่อจริง'),
-      lastName: requiredText('กรุณากรอกนามสกุล'),
-      nickname: requiredText('กรุณากรอกชื่อเล่น').max(50),
+      firstName: requiredText('ชื่อจริง', 100),
+      lastName: requiredText('นามสกุล', 100),
+      nickname: requiredText('ชื่อเล่น', 50),
       phone: z.string().refine((v) => /^0\d{9}$/.test(digitsOnly(v)), {
         error: 'กรุณากรอกเบอร์โทร 10 หลัก ขึ้นต้นด้วย 0',
       }),
       gender: z.enum(['male', 'female', 'lgbtq', 'unspecified'], { error: 'กรุณาเลือกเพศ' }),
       engGroup,
       userType,
-      userTypeOther: z.string().trim().max(100).optional(),
+      userTypeOther: z.string().trim().max(100, { error: 'สถานะยาวได้ไม่เกิน 100 ตัวอักษร' }).optional(),
       inviterCode: z
         .string()
         .trim()

@@ -4,10 +4,19 @@ import { isApiFailure } from '@/types/api-response'
 import type { Profile, UpdateProfileBody } from '@/types/auth'
 import { digitsOnly, formatPhone } from '@/utils/phone'
 
+// Zod's own messages are in English, so every check here gives a Thai one.
 export const editProfileSchema = z.object({
-  firstName: z.string().trim().min(1, { error: 'กรุณากรอกชื่อจริง' }).max(100),
-  lastName: z.string().trim().min(1, { error: 'กรุณากรอกนามสกุล' }).max(100),
-  nickname: z.string().trim().max(50),
+  firstName: z
+    .string()
+    .trim()
+    .min(1, { error: 'กรุณากรอกชื่อจริง' })
+    .max(100, { error: 'ชื่อจริงยาวได้ไม่เกิน 100 ตัวอักษร' }),
+  lastName: z
+    .string()
+    .trim()
+    .min(1, { error: 'กรุณากรอกนามสกุล' })
+    .max(100, { error: 'นามสกุลยาวได้ไม่เกิน 100 ตัวอักษร' }),
+  nickname: z.string().trim().max(50, { error: 'ชื่อเล่นยาวได้ไม่เกิน 50 ตัวอักษร' }),
   phone: z.string().refine((v) => /^0\d{9}$/.test(digitsOnly(v)), {
     error: 'กรุณากรอกเบอร์โทร 10 หลัก ขึ้นต้นด้วย 0',
   }),
