@@ -37,8 +37,11 @@ export function MemberHome({ user }: { user: Profile }) {
         <div className="flex w-full max-w-[390px] flex-col gap-8 px-5">
           <div className="flex flex-col gap-6">
             <h1 className="flex items-center gap-2 font-card leading-[1.2] font-semibold text-white">
-              <span className="bg-bg-base px-2 py-1">สวัสดี</span>
-              <span className="text-xl">{user.nickname || user.firstName}</span>
+              <span className="shrink-0 bg-bg-base px-2 py-1">สวัสดี</span>
+              {/* wrap-anywhere: a long name with no spaces wraps instead of running off the page. */}
+              <span className="min-w-0 text-xl wrap-anywhere">
+                {user.nickname || user.firstName}
+              </span>
             </h1>
 
             <PointsCard engGroup={user.engGroup} />

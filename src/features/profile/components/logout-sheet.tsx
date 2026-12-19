@@ -56,7 +56,7 @@ export function LogoutSheet({ profile, open, onOpenChange }: Props) {
                 {getAvatarInitial(profile.firstName)}
               </span>
               <div className="flex min-w-0 flex-1 flex-col text-base text-bg-base">
-                <p className="flex flex-wrap gap-x-2 font-card leading-[1.2] font-normal">
+                <p className="flex flex-wrap gap-x-2 font-card leading-[1.2] font-normal wrap-anywhere">
                   <span>{profile.firstName}</span>
                   <span>{profile.lastName}</span>
                 </p>

@@ -41,7 +41,7 @@ export function ProfileCard({ profile, onEdit }: Props) {
                 </p>
               )}
               <div className="flex w-full flex-col">
-                <h2 className="flex flex-wrap gap-x-2 font-card text-xl leading-[1.2] font-medium break-words text-bg-base">
+                <h2 className="flex flex-wrap gap-x-2 font-card text-xl leading-[1.2] font-medium wrap-anywhere text-bg-base">
                   <span>{profile.firstName}</span>
                   <span>{profile.lastName}</span>
                 </h2>
@@ -105,10 +105,10 @@ function DetailItem({
   valueClassName?: string
 }) {
   return (
-    <div className={className}>
+    <div className={`min-w-0 ${className ?? ''}`}>
       <dt className="font-card text-sm leading-[1.2] font-normal text-brand-red-dark">{label}</dt>
       <dd
-        className={`${latin ? 'font-display' : 'font-card'} text-base leading-[1.6] font-medium text-bg-base ${valueClassName ?? ''}`}
+        className={`${latin ? 'font-display' : 'font-card'} text-base leading-[1.6] font-medium wrap-anywhere text-bg-base ${valueClassName ?? ''}`}
       >
         {value}
       </dd>
