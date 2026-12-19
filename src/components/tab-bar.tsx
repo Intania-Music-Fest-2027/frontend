@@ -42,9 +42,11 @@ function activeTabFor(pathname: string): Tab | undefined {
 export function TabBar({ session }: { session: TabBarSession }) {
   const pathname = usePathname()
   const routeTab = activeTabFor(pathname)
-  // Optimistically highlight the clicked tab until `pathname` catches up; storing `from`
-  // lets the optimistic override expire automatically once the route changes.
+  // Optimistically highlight the clicked tab until `pathname` catches up.
   const [pending, setPending] = useState<{ from: string; tab: Tab } | null>(null)
+  // Drop it once the route changes. If it were kept, coming back to `from` without a tab
+  // (logging out, the back button) would highlight the old tab again instead of this page's.
+  if (pending && pending.from !== pathname) setPending(null)
   const active = pending && pending.from === pathname ? pending.tab : routeTab
 
   return (
