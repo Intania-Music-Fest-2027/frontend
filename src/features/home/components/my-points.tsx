@@ -21,7 +21,7 @@ export function PointsCard({ engGroup }: { engGroup: string | null }) {
       </div>
       {/* Figma trims these numbers to their cap height (0.7em in Space Grotesk). */}
       <p className="flex items-end justify-center gap-2 font-display">
-        <span className="text-[70px] sm:text-[104px] leading-[0.7] font-bold tracking-[-0.02em] text-bg-base">
+        <span className="text-[70px] sm:text-[94px] leading-[0.7] font-bold tracking-[-0.02em] text-bg-base">
           {points ? points.total : <span className="text-bg-base/20">–</span>}
         </span>
         <span className="text-2xl leading-[0.7] font-medium text-brand-red-ink">PT</span>
