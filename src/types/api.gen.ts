@@ -119,6 +119,46 @@ export interface paths {
     patch: operations['admin-update-settings']
     trace?: never
   }
+  '/v1/admin/users': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    /**
+     * List, filter and search users
+     * @description Admin only. Lists users of every role, newest sign-up first. Filters are combined with AND.
+     */
+    get: operations['admin-list-users']
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    patch?: never
+    trace?: never
+  }
+  '/v1/admin/users/{id}/role': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    get?: never
+    put?: never
+    post?: never
+    delete?: never
+    options?: never
+    head?: never
+    /**
+     * Change a user's role
+     * @description Admin only. Applies from the user's next request, with no new sign-in. An admin cannot change their own role. Returns the user after the change.
+     */
+    patch: operations['admin-change-user-role']
+    trace?: never
+  }
   '/v1/auth/callback/google': {
     parameters: {
       query?: never
@@ -464,6 +504,19 @@ export interface components {
       /** @description Bucket name */
       key: string
     }
+    ChangeRoleInputBody: {
+      /**
+       * Format: uri
+       * @description A URL to the JSON Schema for this object.
+       * @example https://example.com/schemas/ChangeRoleInputBody.json
+       */
+      readonly $schema?: string
+      /**
+       * @description New role: user (attendee), staff (scan pages) or admin (all back office)
+       * @enum {string}
+       */
+      role: 'user' | 'staff' | 'admin'
+    }
     DashboardOutputBody: {
       /**
        * Format: uri
@@ -647,6 +700,21 @@ export interface components {
        * @description Class year. Missing for non-students
        */
       year?: number
+    }
+    ListOutputBody: {
+      /**
+       * Format: uri
+       * @description A URL to the JSON Schema for this object.
+       * @example https://example.com/schemas/ListOutputBody.json
+       */
+      readonly $schema?: string
+      /**
+       * Format: int64
+       * @description Users that match the filters, across all pages
+       */
+      total: number
+      /** @description Newest sign-up first. Empty past the last page */
+      users: components['schemas']['UserRow'][] | null
     }
     MineOutputBody: {
       /**
@@ -983,6 +1051,38 @@ export interface components {
       registrationPhase?: 'closed' | 'eng' | 'chula' | 'all'
       /** @description Leave out or send null to keep the current value */
       rewardPageOpen?: boolean
+    }
+    UserRow: {
+      /**
+       * Format: uri
+       * @description A URL to the JSON Schema for this object.
+       * @example https://example.com/schemas/UserRow.json
+       */
+      readonly $schema?: string
+      /**
+       * Format: date-time
+       * @description Signed up at
+       */
+      createdAt: string
+      /** @description 2-digit faculty code. Missing for non-students */
+      faculty?: string
+      firstName: string
+      /** Format: uuid */
+      id: string
+      lastName: string
+      /** @description Missing when the user has no nickname */
+      nickname?: string
+      /** @enum {string} */
+      role: 'user' | 'staff' | 'admin'
+      /** @description Missing for non-students */
+      studentId?: string
+      /** @enum {string} */
+      userType: 'eng_student' | 'chula_student' | 'chula_staff' | 'chula_alumni' | 'other'
+      /**
+       * Format: int64
+       * @description Class year. Missing for non-students
+       */
+      year?: number
     }
   }
   responses: never
@@ -1866,6 +1966,500 @@ export interface operations {
            *           "message": "expected value to be one of \"closed, eng, chula, all\"",
            *           "location": "body.registrationPhase",
            *           "value": "everyone"
+           *         }
+           *       ]
+           *     }
+           */
+          'application/problem+json': {
+            /**
+             * @description Stable error code for clients. The frontend switches on it.
+             *     - VALIDATION_FAILED: The request failed validation. See errors for each field.
+             * @enum {string}
+             */
+            code: 'VALIDATION_FAILED'
+            /** @description Explanation of this occurrence of the problem */
+            detail?: string
+            /** @description Details, for example one entry per invalid field */
+            errors?: {
+              /** @description Where the error occurred, e.g. 'body.items[3].tags' or 'path.thing-id' */
+              location?: string
+              /** @description Error message text */
+              message?: string
+              /** @description The value at the given location */
+              value?: unknown
+            }[]
+            /**
+             * @description HTTP status code
+             * @enum {integer}
+             */
+            status: 422
+            /**
+             * @description Short summary of the problem
+             * @enum {string}
+             */
+            title: 'Unprocessable Entity'
+          }
+        }
+      }
+      /** @description Internal Server Error */
+      500: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          /**
+           * @example {
+           *       "title": "Internal Server Error",
+           *       "status": 500,
+           *       "detail": "The server could not complete the request. Try again later.",
+           *       "code": "INTERNAL_ERROR"
+           *     }
+           */
+          'application/problem+json': {
+            /**
+             * @description Stable error code for clients. The frontend switches on it.
+             *     - INTERNAL_ERROR: The server failed unexpectedly.
+             * @enum {string}
+             */
+            code: 'INTERNAL_ERROR'
+            /** @description Explanation of this occurrence of the problem */
+            detail?: string
+            /**
+             * @description HTTP status code
+             * @enum {integer}
+             */
+            status: 500
+            /**
+             * @description Short summary of the problem
+             * @enum {string}
+             */
+            title: 'Internal Server Error'
+          }
+        }
+      }
+    }
+  }
+  'admin-list-users': {
+    parameters: {
+      query?: {
+        /** @description Only users with this role */
+        role?: 'user' | 'staff' | 'admin'
+        /** @description Only users of this type */
+        userType?: 'eng_student' | 'chula_student' | 'chula_staff' | 'chula_alumni' | 'other'
+        /** @description Only users who signed up in this round */
+        round?: 'eng' | 'chula' | 'external'
+        /** @description Only users of this 2-digit faculty code */
+        faculty?: string
+        /** @description Only users in this class year */
+        year?: number
+        /** @description Search text, any case. Matches part of the full name, nickname or email, or the start of the student id */
+        q?: string
+        /** @description Rows per page */
+        limit?: number
+        /** @description Rows to skip */
+        offset?: number
+      }
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody?: never
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ListOutputBody']
+        }
+      }
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          /**
+           * @example {
+           *       "title": "Unauthorized",
+           *       "status": 401,
+           *       "detail": "You are not signed in.",
+           *       "code": "UNAUTHORIZED"
+           *     }
+           */
+          'application/problem+json': {
+            /**
+             * @description Stable error code for clients. The frontend switches on it.
+             *     - UNAUTHORIZED: The caller is not signed in.
+             * @enum {string}
+             */
+            code: 'UNAUTHORIZED'
+            /** @description Explanation of this occurrence of the problem */
+            detail?: string
+            /**
+             * @description HTTP status code
+             * @enum {integer}
+             */
+            status: 401
+            /**
+             * @description Short summary of the problem
+             * @enum {string}
+             */
+            title: 'Unauthorized'
+          }
+        }
+      }
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          /**
+           * @example {
+           *       "title": "Forbidden",
+           *       "status": 403,
+           *       "detail": "Only admins can do this.",
+           *       "code": "FORBIDDEN"
+           *     }
+           */
+          'application/problem+json': {
+            /**
+             * @description Stable error code for clients. The frontend switches on it.
+             *     - FORBIDDEN: The caller is not allowed to do this.
+             * @enum {string}
+             */
+            code: 'FORBIDDEN'
+            /** @description Explanation of this occurrence of the problem */
+            detail?: string
+            /**
+             * @description HTTP status code
+             * @enum {integer}
+             */
+            status: 403
+            /**
+             * @description Short summary of the problem
+             * @enum {string}
+             */
+            title: 'Forbidden'
+          }
+        }
+      }
+      /** @description Unprocessable Entity */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          /**
+           * @example {
+           *       "title": "Unprocessable Entity",
+           *       "status": 422,
+           *       "detail": "validation failed",
+           *       "code": "VALIDATION_FAILED",
+           *       "errors": [
+           *         {
+           *           "message": "expected number <= 1000",
+           *           "location": "query.limit",
+           *           "value": 5000
+           *         }
+           *       ]
+           *     }
+           */
+          'application/problem+json': {
+            /**
+             * @description Stable error code for clients. The frontend switches on it.
+             *     - VALIDATION_FAILED: The request failed validation. See errors for each field.
+             * @enum {string}
+             */
+            code: 'VALIDATION_FAILED'
+            /** @description Explanation of this occurrence of the problem */
+            detail?: string
+            /** @description Details, for example one entry per invalid field */
+            errors?: {
+              /** @description Where the error occurred, e.g. 'body.items[3].tags' or 'path.thing-id' */
+              location?: string
+              /** @description Error message text */
+              message?: string
+              /** @description The value at the given location */
+              value?: unknown
+            }[]
+            /**
+             * @description HTTP status code
+             * @enum {integer}
+             */
+            status: 422
+            /**
+             * @description Short summary of the problem
+             * @enum {string}
+             */
+            title: 'Unprocessable Entity'
+          }
+        }
+      }
+      /** @description Internal Server Error */
+      500: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          /**
+           * @example {
+           *       "title": "Internal Server Error",
+           *       "status": 500,
+           *       "detail": "The server could not complete the request. Try again later.",
+           *       "code": "INTERNAL_ERROR"
+           *     }
+           */
+          'application/problem+json': {
+            /**
+             * @description Stable error code for clients. The frontend switches on it.
+             *     - INTERNAL_ERROR: The server failed unexpectedly.
+             * @enum {string}
+             */
+            code: 'INTERNAL_ERROR'
+            /** @description Explanation of this occurrence of the problem */
+            detail?: string
+            /**
+             * @description HTTP status code
+             * @enum {integer}
+             */
+            status: 500
+            /**
+             * @description Short summary of the problem
+             * @enum {string}
+             */
+            title: 'Internal Server Error'
+          }
+        }
+      }
+    }
+  }
+  'admin-change-user-role': {
+    parameters: {
+      query?: never
+      header?: never
+      path: {
+        /** @description User id */
+        id: string
+      }
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ChangeRoleInputBody']
+      }
+    }
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['UserRow']
+        }
+      }
+      /** @description Bad Request */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': {
+            /**
+             * @description Stable error code for clients. The frontend switches on it.
+             *     - BAD_REQUEST: The request is malformed.
+             *     - SELF_ROLE_CHANGE: The admin tried to change their own role.
+             * @enum {string}
+             */
+            code: 'BAD_REQUEST' | 'SELF_ROLE_CHANGE'
+            /** @description Explanation of this occurrence of the problem */
+            detail?: string
+            /** @description Details, for example one entry per invalid field */
+            errors?: {
+              /** @description Where the error occurred, e.g. 'body.items[3].tags' or 'path.thing-id' */
+              location?: string
+              /** @description Error message text */
+              message?: string
+              /** @description The value at the given location */
+              value?: unknown
+            }[]
+            /**
+             * @description HTTP status code
+             * @enum {integer}
+             */
+            status: 400
+            /**
+             * @description Short summary of the problem
+             * @enum {string}
+             */
+            title: 'Bad Request'
+          }
+        }
+      }
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          /**
+           * @example {
+           *       "title": "Unauthorized",
+           *       "status": 401,
+           *       "detail": "You are not signed in.",
+           *       "code": "UNAUTHORIZED"
+           *     }
+           */
+          'application/problem+json': {
+            /**
+             * @description Stable error code for clients. The frontend switches on it.
+             *     - UNAUTHORIZED: The caller is not signed in.
+             * @enum {string}
+             */
+            code: 'UNAUTHORIZED'
+            /** @description Explanation of this occurrence of the problem */
+            detail?: string
+            /**
+             * @description HTTP status code
+             * @enum {integer}
+             */
+            status: 401
+            /**
+             * @description Short summary of the problem
+             * @enum {string}
+             */
+            title: 'Unauthorized'
+          }
+        }
+      }
+      /** @description Forbidden */
+      403: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          /**
+           * @example {
+           *       "title": "Forbidden",
+           *       "status": 403,
+           *       "detail": "Only admins can do this.",
+           *       "code": "FORBIDDEN"
+           *     }
+           */
+          'application/problem+json': {
+            /**
+             * @description Stable error code for clients. The frontend switches on it.
+             *     - FORBIDDEN: The caller is not allowed to do this.
+             * @enum {string}
+             */
+            code: 'FORBIDDEN'
+            /** @description Explanation of this occurrence of the problem */
+            detail?: string
+            /**
+             * @description HTTP status code
+             * @enum {integer}
+             */
+            status: 403
+            /**
+             * @description Short summary of the problem
+             * @enum {string}
+             */
+            title: 'Forbidden'
+          }
+        }
+      }
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          /**
+           * @example {
+           *       "title": "Not Found",
+           *       "status": 404,
+           *       "detail": "The user does not exist.",
+           *       "code": "USER_NOT_FOUND"
+           *     }
+           */
+          'application/problem+json': {
+            /**
+             * @description Stable error code for clients. The frontend switches on it.
+             *     - USER_NOT_FOUND: The user does not exist.
+             * @enum {string}
+             */
+            code: 'USER_NOT_FOUND'
+            /** @description Explanation of this occurrence of the problem */
+            detail?: string
+            /**
+             * @description HTTP status code
+             * @enum {integer}
+             */
+            status: 404
+            /**
+             * @description Short summary of the problem
+             * @enum {string}
+             */
+            title: 'Not Found'
+          }
+        }
+      }
+      /** @description Request Entity Too Large */
+      413: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          /**
+           * @example {
+           *       "title": "Request Entity Too Large",
+           *       "status": 413,
+           *       "detail": "request body is too large limit=1048576 bytes",
+           *       "code": "PAYLOAD_TOO_LARGE"
+           *     }
+           */
+          'application/problem+json': {
+            /**
+             * @description Stable error code for clients. The frontend switches on it.
+             *     - PAYLOAD_TOO_LARGE: The request body is larger than the limit.
+             * @enum {string}
+             */
+            code: 'PAYLOAD_TOO_LARGE'
+            /** @description Explanation of this occurrence of the problem */
+            detail?: string
+            /**
+             * @description HTTP status code
+             * @enum {integer}
+             */
+            status: 413
+            /**
+             * @description Short summary of the problem
+             * @enum {string}
+             */
+            title: 'Request Entity Too Large'
+          }
+        }
+      }
+      /** @description Unprocessable Entity */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          /**
+           * @example {
+           *       "title": "Unprocessable Entity",
+           *       "status": 422,
+           *       "detail": "validation failed",
+           *       "code": "VALIDATION_FAILED",
+           *       "errors": [
+           *         {
+           *           "message": "expected value to be one of \"user, staff, admin\"",
+           *           "location": "body.role",
+           *           "value": "owner"
            *         }
            *       ]
            *     }
