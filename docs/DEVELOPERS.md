@@ -522,15 +522,25 @@ To generate the types from a backend that runs on your machine, run this command
 pnpm exec openapi-typescript http://localhost:8080/openapi.json -o src/types/api.gen.ts && pnpm exec prettier --write src/types/api.gen.ts
 ```
 
-To use a response type, index `paths` by path, method, status code, and content
-type:
+To use the types, name them once in `src/types` with the `Api` helper, and import
+those names everywhere else:
 
 ```ts
-import type { paths } from '@/types/api.gen'
+import type { Api } from '@/types/api'
 
-export type PointsResponse =
-  paths['/v1/me/points']['get']['responses'][200]['content']['application/json']
+type Signup = Api<'/v1/signup', 'post'>
+
+export type SignupBody = Signup['body']
+export type Profile = Signup['response']
+export type SignupErrorCode = Signup['error']['code']
 ```
+
+`Api` takes a path and a method. The method defaults to `get`. It has five parts:
+`response`, `body`, `query`, `params` (path parameters), and `error`. If an endpoint
+doesn't have a part, that part is `never`.
+
+You can keep hand-written types for existing code, and move them to `Api` one at a
+time.
 
 ## Pull Request Checklist
 
