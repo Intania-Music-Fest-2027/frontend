@@ -9,6 +9,7 @@
     "lint": "eslint",
     "prepare": "husky",
     "type-check": "tsc --noEmit",
+    "gen:api": "openapi-typescript https://imf-backend-staging-avnmb2xk5q-as.a.run.app/openapi.json -o src/types/api.gen.ts && prettier --write src/types/api.gen.ts",
     "format": "prettier --write \"**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,json,css,md}\""
   },
   "lint-staged": {
@@ -54,6 +55,7 @@
     "eslint-config-next": "16.5.0",
     "husky": "^9.1.7",
     "lint-staged": "^17.7.0",
+    "openapi-typescript": "^7.13.0",
     "prettier": "^3.10.2",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
