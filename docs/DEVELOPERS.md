@@ -503,6 +503,45 @@ modules, styled components, a component library, or plain CSS.
 
 Avoid introducing a second styling approach without team agreement.
 
+## API Types
+
+`src/types/api.gen.ts` contains TypeScript types generated from the backend's
+OpenAPI spec. Don't edit it by hand.
+
+After a backend change reaches staging, regenerate the file and commit it:
+
+```bash
+pnpm gen:api
+```
+
+The file is committed so that builds don't depend on staging.
+
+To generate the types from a backend that runs on your machine, run this command:
+
+```bash
+pnpm exec openapi-typescript http://localhost:8080/openapi.json -o src/types/api.gen.ts && pnpm exec prettier --write src/types/api.gen.ts
+```
+
+To use the types, name them once in `src/types` with the `Api` helper, and import
+those names everywhere else:
+
+```ts
+import type { Api } from '@/types/api'
+
+type Signup = Api<'/v1/signup', 'post'>
+
+export type SignupBody = Signup['body']
+export type Profile = Signup['response']
+export type SignupErrorCode = Signup['error']['code']
+```
+
+`Api` takes a path and a method. The method defaults to `get`. It has five parts:
+`response`, `body`, `query`, `params` (path parameters), and `error`. If an endpoint
+doesn't have a part, that part is `never`.
+
+You can keep hand-written types for existing code, and move them to `Api` one at a
+time.
+
 ## Pull Request Checklist
 
 Before requesting review:
