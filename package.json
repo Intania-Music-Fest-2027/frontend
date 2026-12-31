@@ -9,7 +9,7 @@
     "lint": "eslint",
     "prepare": "husky",
     "type-check": "tsc --noEmit",
-    "gen:api": "openapi-typescript https://imf-backend-staging-avnmb2xk5q-as.a.run.app/openapi.json -o src/types/api.gen.ts && prettier --write src/types/api.gen.ts",
+    "gen:api": "openapi-typescript https://api-staging.intaniamusicfest.intania.org/openapi.json -o src/types/api.gen.ts && prettier --write src/types/api.gen.ts",
     "format": "prettier --write \"**/*.{js,jsx,mjs,cjs,ts,tsx,mts,cts,json,css,md}\""
   },
   "lint-staged": {
