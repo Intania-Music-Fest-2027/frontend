@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 
-import { RewardsComingSoon } from '@/features/rewards/components/rewards-coming-soon'
+import { RewardsBody } from '@/features/rewards/components/rewards-body'
 import { RewardsHeader } from '@/features/rewards/components/rewards-header'
 
 export const metadata: Metadata = {
@@ -14,7 +14,7 @@ export default function RewardsPage() {
       <div className="mx-auto w-full max-w-[430px] pt-14 pb-28">
         <RewardsHeader />
         <div className="px-5 pt-6">
-          <RewardsComingSoon />
+          <RewardsBody />
         </div>
       </div>
     </main>
