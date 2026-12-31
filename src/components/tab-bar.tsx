@@ -32,6 +32,11 @@ type Props = {
 
 type Item = { tab: Tab; href: string; label: string; icon: React.ReactNode }
 
+const SECOND_ITEMS: Record<Exclude<SecondTab, 'unknown'>, Item> = {
+  rank: { tab: 'rank', href: '/rank', label: 'อันดับกลุ่ม', icon: <UsersIcon /> },
+  rewards: { tab: 'rewards', href: '/rewards', label: 'ของรางวัล', icon: <GiftIcon /> },
+}
+
 function activeTabFor(pathname: string): Tab | undefined {
   if (pathname === '/' || pathname === '/points' || pathname.startsWith('/points/')) return 'home'
   if (pathname === '/rank' || pathname.startsWith('/rank/')) return 'rank'
@@ -73,12 +78,7 @@ export function TabBar({ session, second }: { session: TabBarSession; second: Se
  */
 export function TabBarView({ active, session, second, onSelect }: Props) {
   const home: Item = { tab: 'home', href: '/', label: 'Home', icon: <HomeIcon /> }
-  const secondItem: Item | null =
-    second === 'rank'
-      ? { tab: 'rank', href: '/rank', label: 'อันดับกลุ่ม', icon: <UsersIcon /> }
-      : second === 'rewards'
-        ? { tab: 'rewards', href: '/rewards', label: 'ของรางวัล', icon: <GiftIcon /> }
-        : null
+  const secondItem: Item | null = second === 'unknown' ? null : SECOND_ITEMS[second]
   const last: Item | null =
     session === 'signed-in'
       ? { tab: 'profile', href: '/profile', label: 'โปรไฟล์', icon: <UserIcon /> }
