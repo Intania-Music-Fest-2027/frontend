@@ -3,7 +3,7 @@ import Image from 'next/image'
 import type { Profile } from '@/types/auth'
 import { formatPhone } from '@/utils/phone'
 
-import { formatAcademicInfo, genderLabel, getAvatarInitial, userTypeLabel } from '../utils'
+import { formatAcademicInfo, genderLabel, userTypeLabel } from '../utils'
 
 type Props = {
   profile: Profile
@@ -21,19 +21,6 @@ export function ProfileCard({ profile, onEdit }: Props) {
         />
         <div className="-mt-px flex flex-col gap-[14px] bg-white px-4 pt-px pb-4">
           <div className="flex items-center gap-4">
-            {/* Folded red initial avatar (72x72 with 8px top-right corner cut). */}
-            <div className="flex w-18 shrink-0 flex-col">
-              <div
-                aria-hidden
-                className="h-2 bg-brand-red-ink [clip-path:polygon(0_0,calc(100%-8px)_0,100%_100%,0_100%)]"
-              />
-              <div className="-mt-px flex items-center justify-center bg-brand-red-ink px-4 pt-[9px] pb-4">
-                <span className="flex size-10 items-center justify-center font-card text-[40px] leading-[1.2] font-semibold text-white">
-                  {getAvatarInitial(profile.firstName)}
-                </span>
-              </div>
-            </div>
-
             <div className="flex min-w-0 flex-1 flex-col items-start gap-1">
               {profile.engGroup && (
                 <p className="bg-bg-base px-2 py-1 font-display text-sm leading-[1.2] font-bold text-white">

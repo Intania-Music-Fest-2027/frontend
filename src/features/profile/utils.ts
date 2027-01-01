@@ -1,12 +1,6 @@
 import { facultyName, GENDER_OPTIONS, USER_TYPE_OPTIONS } from '@/features/auth/register/constants'
 import type { Gender, Profile } from '@/types/auth'
 
-/** First character of the user's first name for the folded red avatar badge. */
-export function getAvatarInitial(firstName: string): string {
-  const first = firstName.trim().charAt(0)
-  return first ? first.toUpperCase() : '?'
-}
-
 /** Thai display label for a gender enum value. */
 export function genderLabel(gender: Gender): string {
   return GENDER_OPTIONS.find((option) => option.value === gender)?.label ?? 'ไม่ระบุ'

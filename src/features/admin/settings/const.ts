@@ -1,16 +1,13 @@
 import type { RegistrationPhase, SettingsOutputBody } from '@/types/admin/settings'
 
-export type RegistrationRoundKey = Exclude<RegistrationPhase, 'closed'>
-
 export type BooleanSettingKey = {
   [K in keyof SettingsOutputBody]: SettingsOutputBody[K] extends boolean ? K : never
 }[keyof SettingsOutputBody]
 
-export interface RegistrationRoundOption {
-  key: RegistrationRoundKey
-  title: string
+export interface RegistrationPhaseOption {
+  value: RegistrationPhase
+  label: string
   description: string
-  hint?: string
 }
 
 export interface BooleanSettingOption {
@@ -20,23 +17,27 @@ export interface BooleanSettingOption {
   requiresOpenRegistration?: boolean
 }
 
-export const REGISTRATION_ROUND_OPTIONS: readonly RegistrationRoundOption[] = [
+/** Phases are cumulative: each one also keeps the rounds before it open. */
+export const REGISTRATION_PHASE_OPTIONS: readonly RegistrationPhaseOption[] = [
   {
-    key: 'eng',
-    title: 'รอบวิศวฯ (Early Bird)',
+    value: 'closed',
+    label: 'ปิดการลงทะเบียน',
+    description: 'ยังไม่เปิดให้ลงทะเบียนทุกรอบ',
+  },
+  {
+    value: 'eng',
+    label: 'รอบวิศวฯ (Early Bird)',
     description: 'Email Chula (เฉพาะรหัสนิสิตลงท้าย 21)',
   },
   {
-    key: 'chula',
-    title: 'รอบนิสิตจุฬาฯ (Regular)',
-    description: 'Email Chula (นิสิตจุฬาฯ ทุกคณะ)',
-    hint: 'เปิดรอบวิศวฯ ให้อัตโนมัติเมื่อเปิดรอบนี้',
+    value: 'chula',
+    label: 'รอบนิสิตจุฬาฯ (Regular)',
+    description: 'Email Chula (นิสิตจุฬาฯ ทุกคณะ) รวมรอบวิศวฯ',
   },
   {
-    key: 'all',
-    title: 'รอบบุคลากรและบุคคลทั่วไป',
-    description: 'Email Google (บุคลากร ศิษย์เก่า และบุคคลภายนอก)',
-    hint: 'เปิดรอบวิศวฯ และรอบนิสิตจุฬาฯ ให้อัตโนมัติเมื่อเปิดรอบนี้',
+    value: 'all',
+    label: 'รอบบุคลากรและบุคคลทั่วไป',
+    description: 'Email Google (บุคลากร ศิษย์เก่า และบุคคลภายนอก) รวมทุกรอบก่อนหน้า',
   },
 ]
 
@@ -53,10 +54,3 @@ export const PAGE_TOGGLE_SETTINGS: readonly BooleanSettingOption[] = [
     description: 'เปิด/ปิดหน้าของรางวัล',
   },
 ]
-
-export const REGISTRATION_PHASE_LABELS: Record<RegistrationPhase, string> = {
-  closed: 'ปิดการลงทะเบียนทั้งหมด',
-  eng: 'เปิดรอบวิศวฯ (Early Bird)',
-  chula: 'เปิดรอบวิศวฯ และนิสิตจุฬาฯ',
-  all: 'เปิดลงทะเบียนทุกรอบ (รวมบุคคลทั่วไป)',
-}

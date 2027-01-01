@@ -12,8 +12,6 @@ import {
 import { useLogout } from '@/services/hooks/use-auth'
 import type { Profile } from '@/types/auth'
 
-import { getAvatarInitial } from '../utils'
-
 type Props = {
   profile: Profile
   open: boolean
@@ -52,9 +50,6 @@ export function LogoutSheet({ profile, open, onOpenChange }: Props) {
         <div className="flex flex-col gap-6">
           <div className="flex flex-col gap-4">
             <div className="flex items-center gap-2 bg-surface-pink px-4 py-2">
-              <span className="flex size-10 shrink-0 items-center justify-center bg-brand-red-ink p-1 font-card text-2xl leading-[1.2] font-semibold tracking-[0.04em] text-white">
-                {getAvatarInitial(profile.firstName)}
-              </span>
               <div className="flex min-w-0 flex-1 flex-col text-base text-bg-base">
                 <p className="flex flex-wrap gap-x-2 font-card leading-[1.2] font-normal wrap-anywhere">
                   <span>{profile.firstName}</span>

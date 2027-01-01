@@ -9,14 +9,10 @@ import { useAdminSettings, useUpdateAdminSettings } from '@/services/hooks/use-a
 import type { UpdateSettingsBody } from '@/types/admin/settings'
 import { isApiFailure } from '@/types/api-response'
 
-import {
-  PAGE_TOGGLE_SETTINGS,
-  REGISTRATION_PHASE_LABELS,
-  REGISTRATION_ROUND_OPTIONS,
-} from '../const'
-import { isRoundOpen, nextRegistrationPhase } from '../utils'
+import { PAGE_TOGGLE_SETTINGS, REGISTRATION_PHASE_OPTIONS } from '../const'
 
 import { SettingSectionCard } from './setting-section-card'
+import { SettingSelectRow } from './setting-select-row'
 import { SettingToggleRow } from './setting-toggle-row'
 
 export function AdminSettingsView() {
@@ -55,36 +51,15 @@ export function AdminSettingsView() {
 
   return (
     <div className="flex flex-col gap-5">
-      <SettingSectionCard
-        title="ลงทะเบียน"
-        tag="REGISTRATION"
-        icon={Users}
-        banner={
-          <div className="flex items-stretch gap-4 border border-bg-base bg-surface-pink pr-4">
-            <div className="w-2 shrink-0 bg-brand-red-ink" aria-hidden="true" />
-            <div className="flex flex-wrap items-center gap-x-2 gap-y-1 py-2.5 text-sm text-bg-base">
-              <span className="font-medium text-brand-red-dark">สถานะปัจจุบัน:</span>
-              <span className="font-semibold">
-                {REGISTRATION_PHASE_LABELS[data.registrationPhase]}
-              </span>
-            </div>
-          </div>
-        }
-      >
-        {REGISTRATION_ROUND_OPTIONS.map((round) => (
-          <SettingToggleRow
-            key={round.key}
-            id={`setting-round-${round.key}`}
-            title={round.title}
-            description={round.description}
-            hint={round.hint}
-            checked={isRoundOpen(data.registrationPhase, round.key)}
-            disabled={isUpdating}
-            onCheckedChange={(checked) =>
-              handleUpdate({ registrationPhase: nextRegistrationPhase(round.key, checked) })
-            }
-          />
-        ))}
+      <SettingSectionCard title="ลงทะเบียน" tag="REGISTRATION" icon={Users}>
+        <SettingSelectRow
+          id="setting-registration-phase"
+          title="รอบที่เปิดลงทะเบียน"
+          options={REGISTRATION_PHASE_OPTIONS}
+          value={data.registrationPhase}
+          disabled={isUpdating}
+          onValueChange={(registrationPhase) => handleUpdate({ registrationPhase })}
+        />
       </SettingSectionCard>
 
       <SettingSectionCard title="หน้าเว็บ" tag="PAGES" icon={Home}>
