@@ -6,7 +6,13 @@ import { useState } from 'react'
 
 import { cn } from '@/utils/cn'
 
-export type Tab = 'home' | 'rank' | 'ticket' | 'contact' | 'profile' | 'login'
+export type Tab = 'home' | 'rank' | 'rewards' | 'ticket' | 'contact' | 'profile' | 'login'
+
+/**
+ * What the second tab is: the group rank in the Engineering round, rewards from the Chula round
+ * on, or not known yet (settings still loading), when it is a blank placeholder.
+ */
+export type SecondTab = 'rank' | 'rewards' | 'unknown'
 
 /** Signed in, guest, or not known yet (loading, or /v1/me failed). */
 export type TabBarSession = 'signed-in' | 'guest' | 'unknown'
@@ -19,15 +25,22 @@ type Props = {
    * the last tab is a blank placeholder and the lock is hidden.
    */
   session: TabBarSession
+  second: SecondTab
   /** Called immediately when a tab starts client-side navigation. */
   onSelect?: (tab: Tab) => void
 }
 
 type Item = { tab: Tab; href: string; label: string; icon: React.ReactNode }
 
+const SECOND_ITEMS: Record<Exclude<SecondTab, 'unknown'>, Item> = {
+  rank: { tab: 'rank', href: '/rank', label: 'อันดับกลุ่ม', icon: <UsersIcon /> },
+  rewards: { tab: 'rewards', href: '/rewards', label: 'ของรางวัล', icon: <GiftIcon /> },
+}
+
 function activeTabFor(pathname: string): Tab | undefined {
   if (pathname === '/' || pathname === '/points' || pathname.startsWith('/points/')) return 'home'
   if (pathname === '/rank' || pathname.startsWith('/rank/')) return 'rank'
+  if (pathname === '/rewards' || pathname.startsWith('/rewards/')) return 'rewards'
   if (pathname === '/ticket' || pathname.startsWith('/ticket/')) return 'ticket'
   if (pathname === '/contact' || pathname.startsWith('/contact/')) return 'contact'
   if (pathname === '/profile' || pathname.startsWith('/profile/')) return 'profile'
@@ -39,7 +52,7 @@ function activeTabFor(pathname: string): Tab | undefined {
  * Bottom navigation from the Figma redesign ("Tab Bar/Guest" and "Tab Bar/Early").
  * Mounted in the shared `(tabs)` layout so it stays visible across tab switches.
  */
-export function TabBar({ session }: { session: TabBarSession }) {
+export function TabBar({ session, second }: { session: TabBarSession; second: SecondTab }) {
   const pathname = usePathname()
   const routeTab = activeTabFor(pathname)
   // Optimistically highlight the clicked tab until `pathname` catches up.
@@ -53,6 +66,7 @@ export function TabBar({ session }: { session: TabBarSession }) {
     <TabBarView
       active={active}
       session={session}
+      second={second}
       onSelect={(tab) => setPending(tab === routeTab ? null : { from: pathname, tab })}
     />
   )
@@ -62,11 +76,9 @@ export function TabBar({ session }: { session: TabBarSession }) {
  * Stateless presentation of the bottom navigation (also safe as a Suspense fallback
  * because it does not read router hooks). Fixed to the bottom: pages leave pb-28 free.
  */
-export function TabBarView({ active, session, onSelect }: Props) {
-  const left: Item[] = [
-    { tab: 'home', href: '/', label: 'Home', icon: <HomeIcon /> },
-    { tab: 'rank', href: '/rank', label: 'อันดับกลุ่ม', icon: <UsersIcon /> },
-  ]
+export function TabBarView({ active, session, second, onSelect }: Props) {
+  const home: Item = { tab: 'home', href: '/', label: 'Home', icon: <HomeIcon /> }
+  const secondItem: Item | null = second === 'unknown' ? null : SECOND_ITEMS[second]
   const last: Item | null =
     session === 'signed-in'
       ? { tab: 'profile', href: '/profile', label: 'โปรไฟล์', icon: <UserIcon /> }
@@ -81,9 +93,12 @@ export function TabBarView({ active, session, onSelect }: Props) {
       className="fixed inset-x-0 bottom-0 z-40 border-t border-white/12 bg-bg-tabbar pb-[max(1.5rem,env(safe-area-inset-bottom))]"
     >
       <div className="mx-auto grid h-16 max-w-[430px] grid-cols-5 px-1 min-[390px]:px-1.5">
-        {left.map((item) => (
-          <TabLink key={item.tab} item={item} active={item.tab === active} onSelect={onSelect} />
-        ))}
+        <TabLink item={home} active={home.tab === active} onSelect={onSelect} />
+        {secondItem ? (
+          <TabLink item={secondItem} active={secondItem.tab === active} onSelect={onSelect} />
+        ) : (
+          <div aria-hidden className="min-w-0" />
+        )}
 
         {/* The ticket sits on a red disc that rises above the bar. */}
         <Link
@@ -166,6 +181,17 @@ function UsersIcon() {
       <path d="M12.5 8C12.5 9.933 10.933 11.5 9 11.5C7.067 11.5 5.5 9.933 5.5 8C5.5 6.067 7.067 4.5 9 4.5C10.933 4.5 12.5 6.067 12.5 8Z" />
       <path d="M2.5 20C2.5 18.2761 3.18482 16.6228 4.40381 15.4038C5.62279 14.1848 7.27609 13.5 9 13.5C10.7239 13.5 12.3772 14.1848 13.5962 15.4038C14.8152 16.6228 15.5 18.2761 15.5 20" />
       <path d="M16 4.5C16.9283 4.5 17.8185 4.86875 18.4749 5.52513C19.1313 6.1815 19.5 7.07174 19.5 8C19.5 8.92826 19.1313 9.8185 18.4749 10.4749C17.8185 11.1313 16.9283 11.5 16 11.5M18 14.5C19.016 15.0274 19.8748 15.8137 20.4894 16.7795C21.104 17.7453 21.4526 18.8562 21.5 20" />
+    </svg>
+  )
+}
+
+// Not in the Figma file yet: the designer will draw one. Until then, the gift from the Home page's
+// "ของรางวัลเร็ว ๆ นี้" button (public/icons/gift.svg), drawn at 24px so its stroke matches.
+function GiftIcon() {
+  return (
+    <svg aria-hidden width={24} height={24} viewBox="0 0 20 20" {...stroke} strokeWidth={1.66667}>
+      <path d="M3.33333 6.66667H16.6667C17.1269 6.66667 17.5 7.03976 17.5 7.5V9.16667C17.5 9.6269 17.1269 10 16.6667 10H3.33333C2.8731 10 2.5 9.6269 2.5 9.16667V7.5C2.5 7.03976 2.8731 6.66667 3.33333 6.66667Z" />
+      <path d="M10 6.66667V17.5M10 6.66667C10 6.66667 8.75 2.91667 6.66667 3.5C5 4 5.5 6.66667 7.5 6.66667M10 6.66667C10 6.66667 11.25 2.91667 13.3333 3.5C15 4 14.5 6.66667 12.5 6.66667M10 17.5H5C4.77899 17.5 4.56702 17.4122 4.41074 17.2559C4.25446 17.0996 4.16667 16.8877 4.16667 16.6667V10M10 17.5H15C15.221 17.5 15.433 17.4122 15.5893 17.2559C15.7455 17.0996 15.8333 16.8877 15.8333 16.6667V10" />
     </svg>
   )
 }

@@ -1,8 +1,8 @@
 type Props = {
   /** Thai page title. */
   title: string
-  /** English tag on the right, e.g. "GROUP RANK". */
-  tag: string
+  /** English tag on the right, e.g. "GROUP RANK", or a badge such as the user's points. */
+  tag: React.ReactNode
 }
 
 /** Title row of the tab pages in the Figma redesign: Thai title, English tag with a slanted edge. */
