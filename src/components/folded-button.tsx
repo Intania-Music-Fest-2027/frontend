@@ -3,18 +3,22 @@ import Link from 'next/link'
 
 import { cn } from '@/utils/cn'
 
-type Variant = 'white' | 'red'
+type Variant = 'white' | 'red' | 'red-on-light'
 
 type CommonProps = {
   children: React.ReactNode
   className?: string
-  /** white: dark text, dark shadow (on red pages). red: white text, white shadow (on dark panels). */
+  /**
+   * white: dark text, dark shadow (on red pages). red: white text, white shadow (on dark panels).
+   * red-on-light: white text, dark shadow (on white sheets).
+   */
   variant?: Variant
 }
 
 const SHAPES: Record<Variant, string> = {
   white: '/images/button-corner.svg',
   red: '/images/button-corner-red.svg',
+  'red-on-light': '/images/button-corner-red-dark.svg',
 }
 
 function classes(variant: Variant, className?: string) {

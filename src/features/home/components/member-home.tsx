@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { VinylRecord } from '@/components/vinyl-record'
 import type { Profile } from '@/types/auth'
 
+import { FriendCodeEntry } from './friend-code-entry'
 import { InviteCode } from './invite-code'
 import { InvitedCount, PointsCard } from './my-points'
 
@@ -66,7 +67,10 @@ export function MemberHome({ user }: { user: Profile }) {
               <h2 className="text-xl leading-[1.2] font-semibold">ชวนเพื่อน รับ Point</h2>
               <InvitedCount />
             </div>
-            <InviteCode code={user.inviteCode} />
+            <div className="flex flex-col gap-4">
+              <InviteCode code={user.inviteCode} />
+              <FriendCodeEntry />
+            </div>
           </section>
         </div>
       </div>
