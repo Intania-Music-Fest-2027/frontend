@@ -287,7 +287,11 @@ export interface paths {
     /** Get the signed-in user's invite code and invite stats */
     get: operations['invite-summary']
     put?: never
-    post?: never
+    /**
+     * Enter an invite code after sign-up
+     * @description For a signed-in user who has not used an invite code yet. Both sides get invite points. Open in every registration phase.
+     */
+    post: operations['invite-apply']
     delete?: never
     options?: never
     head?: never
@@ -470,6 +474,35 @@ export interface components {
       id: string
       name: string
     }
+    ApplyInputBody: {
+      /**
+       * Format: uri
+       * @description A URL to the JSON Schema for this object.
+       * @example https://example.com/schemas/ApplyInputBody.json
+       */
+      readonly $schema?: string
+      /**
+       * @description Another user's invite code. Trimmed and upper-cased, then 6 letters or digits
+       * @example 38KHWR
+       */
+      code: string
+    }
+    ApplyOutputBody: {
+      /**
+       * Format: uri
+       * @description A URL to the JSON Schema for this object.
+       * @example https://example.com/schemas/ApplyOutputBody.json
+       */
+      readonly $schema?: string
+      /** @description Nickname of the inviter. Missing when the inviter has no nickname */
+      inviterNickname?: string
+      /**
+       * Format: int32
+       * @description Points the signed-in user earned. Can be 0
+       * @example 2
+       */
+      points: number
+    }
     AwardInputBody: {
       /**
        * Format: uri
@@ -606,7 +639,7 @@ export interface components {
     InvitePoints: {
       /**
        * Format: int32
-       * @description Points to the new user when the inviter is an Engineering student
+       * @description Points to the user who enters the code when the inviter is an Engineering student
        */
       engInvitee: number
       /**
@@ -616,7 +649,7 @@ export interface components {
       engInviter: number
       /**
        * Format: int32
-       * @description Points to the new user when the inviter is anyone else
+       * @description Points to the user who enters the code when the inviter is anyone else
        */
       otherInvitee: number
       /**
@@ -675,7 +708,7 @@ export interface components {
       invitePoints: number
       /**
        * Format: int64
-       * @description Users who signed up with this user's code
+       * @description Users who used this user's code
        */
       invitedCount: number
       lastName: string
@@ -794,7 +827,7 @@ export interface components {
        * @example https://example.com/schemas/PreviewOutputBody1.json
        */
       readonly $schema?: string
-      /** @description Nickname of the code owner. Missing when the code is not valid or the owner has no nickname */
+      /** @description Nickname of the inviter. Missing when the code is not valid or the inviter has no nickname */
       inviterNickname?: string
       /** @description True when the code belongs to a user */
       valid: boolean
@@ -885,7 +918,7 @@ export interface components {
       readonly $schema?: string
       /** @description Group rank page switch. The page is open only when this is true and registrationPhase is not closed */
       groupRankPageOpen: boolean
-      /** @description Points each side gets when a new user signs up with an invite code. A change applies only to invites made after it */
+      /** @description Points each side gets when a user enters an invite code, at sign-up or later. A change applies only to invites made after it */
       invitePoints: components['schemas']['InvitePoints']
       /**
        * @description Who can sign up: closed (nobody), eng (Engineering students), chula (adds all Chula students), all (adds staff, alumni and outside accounts). Each phase includes the ones before it
@@ -941,11 +974,11 @@ export interface components {
        * @description Points this user earned from friends who used the code. Does not include the bonus for using someone else's code
        */
       invitePoints: number
-      /** @description True when this user signed up with someone else's code */
+      /** @description True when this user used someone else's code and that user's account still exists */
       invited: boolean
       /**
        * Format: int64
-       * @description How many users signed up with this user's code
+       * @description How many users used this user's code
        */
       invitedCount: number
       /** @description Nickname of the user who invited this user. Missing when not invited or the inviter has no nickname */
@@ -966,25 +999,25 @@ export interface components {
       activity: number
       /**
        * Format: int64
-       * @description Points from friends who signed up with the user's invite code
+       * @description Points from friends who used the user's invite code
        * @example 8
        */
       invite: number
       /**
        * Format: int64
-       * @description How many users signed up with the user's invite code
+       * @description How many users used the user's invite code
        * @example 4
        */
       invitedCount: number
       /**
        * Format: int64
-       * @description Bonus from entering a friend's invite code at sign-up
+       * @description Bonus from entering a friend's invite code
        * @example 1
        */
       invitee: number
       /**
        * Format: int64
-       * @description Points from redeem codes
+       * @description Points from admin codes
        * @example 0
        */
       redeem: number
@@ -1012,7 +1045,7 @@ export interface components {
       /** @description Note on the change: the activity name for scan, the admin's note for admin (shown to the user as the admin wrote it), null for inviter and invitee */
       reason: string | null
       /**
-       * @description Where the points came from: inviter (a friend used your invite code), invitee (you used a friend's code at sign-up), redeem (a redeem code), scan (an activity scan), redemption (spent on a reward), admin (changed by an admin)
+       * @description Where the points came from: inviter (a friend used your invite code), invitee (you used a friend's code), redeem (an admin code), scan (an activity scan), redemption (spent on a reward), admin (changed by an admin)
        * @example inviter
        * @enum {string}
        */
@@ -3338,6 +3371,293 @@ export interface operations {
              * @enum {string}
              */
             title: 'Unauthorized'
+          }
+        }
+      }
+      /** @description Internal Server Error */
+      500: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          /**
+           * @example {
+           *       "title": "Internal Server Error",
+           *       "status": 500,
+           *       "detail": "The server could not complete the request. Try again later.",
+           *       "code": "INTERNAL_ERROR"
+           *     }
+           */
+          'application/problem+json': {
+            /**
+             * @description Stable error code for clients. The frontend switches on it.
+             *     - INTERNAL_ERROR: The server failed unexpectedly.
+             * @enum {string}
+             */
+            code: 'INTERNAL_ERROR'
+            /** @description Explanation of this occurrence of the problem */
+            detail?: string
+            /**
+             * @description HTTP status code
+             * @enum {integer}
+             */
+            status: 500
+            /**
+             * @description Short summary of the problem
+             * @enum {string}
+             */
+            title: 'Internal Server Error'
+          }
+        }
+      }
+    }
+  }
+  'invite-apply': {
+    parameters: {
+      query?: never
+      header?: never
+      path?: never
+      cookie?: never
+    }
+    requestBody: {
+      content: {
+        'application/json': components['schemas']['ApplyInputBody']
+      }
+    }
+    responses: {
+      /** @description OK */
+      200: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/json': components['schemas']['ApplyOutputBody']
+        }
+      }
+      /** @description Bad Request */
+      400: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': {
+            /**
+             * @description Stable error code for clients. The frontend switches on it.
+             *     - BAD_REQUEST: The request is malformed.
+             *     - SELF_INVITE: The user tried to use their own invite code.
+             * @enum {string}
+             */
+            code: 'BAD_REQUEST' | 'SELF_INVITE'
+            /** @description Explanation of this occurrence of the problem */
+            detail?: string
+            /** @description Details, for example one entry per invalid field */
+            errors?: {
+              /** @description Where the error occurred, e.g. 'body.items[3].tags' or 'path.thing-id' */
+              location?: string
+              /** @description Error message text */
+              message?: string
+              /** @description The value at the given location */
+              value?: unknown
+            }[]
+            /**
+             * @description HTTP status code
+             * @enum {integer}
+             */
+            status: 400
+            /**
+             * @description Short summary of the problem
+             * @enum {string}
+             */
+            title: 'Bad Request'
+          }
+        }
+      }
+      /** @description Unauthorized */
+      401: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          /**
+           * @example {
+           *       "title": "Unauthorized",
+           *       "status": 401,
+           *       "detail": "You are not signed in.",
+           *       "code": "UNAUTHORIZED"
+           *     }
+           */
+          'application/problem+json': {
+            /**
+             * @description Stable error code for clients. The frontend switches on it.
+             *     - UNAUTHORIZED: The caller is not signed in.
+             * @enum {string}
+             */
+            code: 'UNAUTHORIZED'
+            /** @description Explanation of this occurrence of the problem */
+            detail?: string
+            /**
+             * @description HTTP status code
+             * @enum {integer}
+             */
+            status: 401
+            /**
+             * @description Short summary of the problem
+             * @enum {string}
+             */
+            title: 'Unauthorized'
+          }
+        }
+      }
+      /** @description Not Found */
+      404: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          /**
+           * @example {
+           *       "title": "Not Found",
+           *       "status": 404,
+           *       "detail": "The invite code does not exist.",
+           *       "code": "INVITE_NOT_FOUND"
+           *     }
+           */
+          'application/problem+json': {
+            /**
+             * @description Stable error code for clients. The frontend switches on it.
+             *     - INVITE_NOT_FOUND: The invite code does not exist.
+             * @enum {string}
+             */
+            code: 'INVITE_NOT_FOUND'
+            /** @description Explanation of this occurrence of the problem */
+            detail?: string
+            /**
+             * @description HTTP status code
+             * @enum {integer}
+             */
+            status: 404
+            /**
+             * @description Short summary of the problem
+             * @enum {string}
+             */
+            title: 'Not Found'
+          }
+        }
+      }
+      /** @description Conflict */
+      409: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          'application/problem+json': {
+            /**
+             * @description Stable error code for clients. The frontend switches on it.
+             *     - ALREADY_INVITED: The user already used an invite code.
+             *     - INVITE_LIMIT_REACHED: The invite code has reached its use limit.
+             * @enum {string}
+             */
+            code: 'ALREADY_INVITED' | 'INVITE_LIMIT_REACHED'
+            /** @description Explanation of this occurrence of the problem */
+            detail?: string
+            /**
+             * @description HTTP status code
+             * @enum {integer}
+             */
+            status: 409
+            /**
+             * @description Short summary of the problem
+             * @enum {string}
+             */
+            title: 'Conflict'
+          }
+        }
+      }
+      /** @description Request Entity Too Large */
+      413: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          /**
+           * @example {
+           *       "title": "Request Entity Too Large",
+           *       "status": 413,
+           *       "detail": "request body is too large limit=1048576 bytes",
+           *       "code": "PAYLOAD_TOO_LARGE"
+           *     }
+           */
+          'application/problem+json': {
+            /**
+             * @description Stable error code for clients. The frontend switches on it.
+             *     - PAYLOAD_TOO_LARGE: The request body is larger than the limit.
+             * @enum {string}
+             */
+            code: 'PAYLOAD_TOO_LARGE'
+            /** @description Explanation of this occurrence of the problem */
+            detail?: string
+            /**
+             * @description HTTP status code
+             * @enum {integer}
+             */
+            status: 413
+            /**
+             * @description Short summary of the problem
+             * @enum {string}
+             */
+            title: 'Request Entity Too Large'
+          }
+        }
+      }
+      /** @description Unprocessable Entity */
+      422: {
+        headers: {
+          [name: string]: unknown
+        }
+        content: {
+          /**
+           * @example {
+           *       "title": "Unprocessable Entity",
+           *       "status": 422,
+           *       "detail": "validation failed",
+           *       "code": "VALIDATION_FAILED",
+           *       "errors": [
+           *         {
+           *           "message": "expected length <= 20",
+           *           "location": "body.code",
+           *           "value": "ABCDEFGHIJKLMNOPQRSTU"
+           *         }
+           *       ]
+           *     }
+           */
+          'application/problem+json': {
+            /**
+             * @description Stable error code for clients. The frontend switches on it.
+             *     - VALIDATION_FAILED: The request failed validation. See errors for each field.
+             * @enum {string}
+             */
+            code: 'VALIDATION_FAILED'
+            /** @description Explanation of this occurrence of the problem */
+            detail?: string
+            /** @description Details, for example one entry per invalid field */
+            errors?: {
+              /** @description Where the error occurred, e.g. 'body.items[3].tags' or 'path.thing-id' */
+              location?: string
+              /** @description Error message text */
+              message?: string
+              /** @description The value at the given location */
+              value?: unknown
+            }[]
+            /**
+             * @description HTTP status code
+             * @enum {integer}
+             */
+            status: 422
+            /**
+             * @description Short summary of the problem
+             * @enum {string}
+             */
+            title: 'Unprocessable Entity'
           }
         }
       }
